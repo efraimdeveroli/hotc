@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>hOTC · Private OTC Launchpad on Helius Privacy Rings</title>
+  <title>hOTC · Memecoins that pay you in stocks</title>
+  <meta name="description" content="Launch coins on pump.fun that pay holders in tokenized stocks like NVIDIA, Tesla and OpenAI, privately through Helius Privacy Rings." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="hOTC · Memecoins that pay you in stocks" />
+  <meta property="og:description" content="Creator fees buy tokenized stocks and pay holders privately through Helius Privacy Rings." />
+  <meta property="og:url" content="https://hotc-rho.vercel.app/" />
+  <meta property="og:image" content="https://hotc-rho.vercel.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="hOTC · Memecoins that pay you in stocks" />
+  <meta name="twitter:description" content="Creator fees buy tokenized stocks and pay holders privately through Helius Privacy Rings." />
+  <meta name="twitter:image" content="https://hotc-rho.vercel.app/og.png" />
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -220,6 +231,29 @@
     .hero-ticker-track { display: inline-flex; white-space: nowrap; animation: heroTicker 48s linear infinite; }
     .hero-ticker:hover .hero-ticker-track { animation-play-state: paused; }
     @media (prefers-reduced-motion: reduce) { .hero-ticker-track { animation: none; } }
+
+    /* ---------- HOME REFRESH ---------- */
+    .how-light {
+      background:
+        radial-gradient(ellipse 50% 60% at 78% 50%, rgba(232, 65, 37, 0.10), transparent 70%),
+        radial-gradient(rgba(10, 7, 6, 0.06) 1px, transparent 1px) 0 0 / 22px 22px,
+        #ECE7E1;
+      color: #0A0706;
+    }
+    .how-device { background: #DCD6D0; border: 1px solid #C9C2BB; box-shadow: 0 30px 60px -30px rgba(60, 30, 20, 0.45), inset 0 1px 0 #fff; }
+    .seg { display: inline-flex; border: 1px solid #352822; background: #0E0A09; padding: 3px; gap: 3px; }
+    .seg button { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; padding: 8px 14px; color: #8F847B; transition: background-color .14s ease, color .14s ease; }
+    .seg button:hover { color: #F6F0EA; }
+    .seg button.on { background: #E84125; color: #0A0706; font-weight: 700; }
+    .calc-sel { width: 100%; background: #140F0D; border: 1px solid #2B201B; color: #F6F0EA; padding: 9px 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+    .calc-sel:focus { outline: none; border-color: #E84125; }
+    .redact { display: inline-block; padding: 1px 6px; background: #241A16; color: #4A372E; letter-spacing: 0.1em; }
+    .ex-tag { position: absolute; left: 12px; bottom: -9px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9.5px; letter-spacing: 0.12em; padding: 2px 7px; background: #0A0706; border: 1px solid #352822; color: #8F847B; }
+    .faq-item summary { list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); }
+    .faq-plus { transition: transform .18s ease; font-size: 18px; }
+    .faq-item summary:hover { color: #FF7A55; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#E84125] selection:text-[#0A0706]">
@@ -254,8 +288,8 @@
       <div class="flex items-center gap-2.5">
         <button id="caCopyBtn" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 text-xs mono bg-[#140F0D] border border-[#2E221D] hover:border-[#E84125] text-[#C4B9B0] hover:text-[#F6F0EA] transition" title="Copy $hOTC contract address">
           <span class="text-[#8F847B]">CA</span>
-          <span>HVMw…pump</span>
-          <span id="caCopyGlyph" class="text-[#E84125]">⧉</span>
+          <span id="caShort">SOON</span>
+          <span id="caCopyGlyph" class="text-[#E84125] hidden">⧉</span>
         </button>
         <button id="walletBtn" class="btn-primary px-3.5 py-2 text-xs inline-flex items-center gap-2">
           <span id="walletDot" class="w-1.5 h-1.5 rounded-full bg-[#22C55E] hidden"></span>
@@ -276,8 +310,8 @@
         <a href="#/docs" data-nav="docs" class="mobile-nav-link col-span-2 px-3 py-2.5 text-xs mono uppercase border border-[#2B201B] bg-[#140F0D] text-[#F6F0EA]">Docs &amp; Terms</a>
       </div>
       <button id="caCopyBtnMobile" class="w-full flex items-center justify-between px-3 py-2 text-xs mono bg-[#181210] border border-[#2E221D] text-[#C4B9B0]">
-        <span>$hOTC CA: HVMwQ1…11Gpump</span>
-        <span class="text-[#E84125]">COPY ⧉</span>
+        <span id="caShortMobile">$hOTC CA: drops at launch</span>
+        <span id="caCopyMobileGlyph" class="text-[#E84125] hidden">COPY ⧉</span>
       </button>
     </div>
   </header>
@@ -299,8 +333,9 @@
           <span class="font-extrabold tracking-tight"><span class="text-[#E84125]">h</span>OTC</span>
         </div>
         <p class="text-xs text-[#8F847B] leading-relaxed">
-          Independent protocol built on Helius Solana Privacy Rings. Not affiliated with Helius. Tokenized stocks are issued by their respective providers. Memecoins are risky; nothing here is financial advice.
+          Built on Helius Privacy Rings. Not affiliated with Helius. Tokenized stocks are issued by their own providers. Coins and figures shown before launch are examples. Memecoins are risky; nothing here is financial advice.
         </p>
+        <p class="text-xs mono text-[#C4B9B0]">$hOTC CA: <span class="text-[#FF7A55]">drops at launch</span></p>
       </div>
       <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs mono uppercase text-[#C4B9B0]">
         <a href="#/explore" class="hover:text-[#E84125] transition">Explore</a>
@@ -369,7 +404,8 @@
     // Real optimized 64x64 WebP token icons injected at build time
     const TOKEN_ICONS = {"NVDAx": "data:image/webp;base64,UklGRu4DAABXRUJQVlA4IOIDAABQFQCdASpAAEAAPj0Yi0MiIaEXC244IAPEtgBdnLxtDzM+4fg7zWHD/gXkYjxwovEt/Rbrb+YD9YPXD9BfoAf0n/M9Yz6AHljftn8KX7dftv7QFH3x2f8x7IOwHaO3bLjf9AtVLLf7T+wV/H/6v/wOv56IzeeoTk/zsumD+umRy6FgGV2WZ8IoweFmGaXotNkNWf+WH8v8pw8gLT9c+bdf2RiFgW8oCdaTMxrTsAs0MMdGAAD+7Srf+EBfCAvhAX4QF/y87tx1kuC6K16apA3wDJka8mhUDEv4PDj5SFinJ1dlJJH1TRvAjQr+E5zWEmFXaZDn7X6r5a55wZ7CsNnfsFXYnfwBwj0/DDDoNZJC0pOg3e7yKoMOzSCejjU6Y4MX7uEWB8hkbguRkJ/SRFenbMX/5TFEX5pss8SVP0LWX4r7/ET/AjKPNtZGcNCpJbRc/J4xwgEPz83a8JuFrwEGEmFTPtFHy63mSVt7Edt7IH43XzuJM27r7vKz/zAcU4AB8A2unCjxVr8OBur95196HLcleerFexTnJeR3TBe//+/+tKRMIgrDLSUEohMw6rzaBAAPceq9XABgxUGOJoeH+CNDHVaKL1/l2w6+QCnuvVI2rXqGI8VThsNuLyQxaDrje8/0gpv6jUjholc/M0HYlfKlinOpfMflEiZ/m1IiuzKBJKz5NuJNjt6Nv2e2Tk3g0Kv5xy3mrdjbyU5960KKUJKEP3dzR+G7jbW5m+mSEONS5f22NfzeWfjGSgI0J7qUtydDD36PIb2dkpBfH8LEhbGXINoYDaKL/wtK/M7pb9kLmXXc4sK5BbKKTSC3Tj/OGdMj4us/yTkVRpUXw7OIlqdRv02cONLUcuuJkfIn3h/q3FHNsUC+tCo4EpCr8lFDGXPItT7ss5wrH8QZKlE62kofKOhhCyfrum3QPmeq+ExbLWaF9Ru1vgcwAQjf/jt3IA6gB4W/6m/nHb+PtuvTiT5nvuEaCjAsG52jPhE3J+9JQN1qFUIHEOVz5+vBSwO97hzjHcwOd/8ckTtDmggk+N3NuPhgqpbSynyUEJR3xHfpbYlzBtO87ug8eRK5u67oR5RJgsmO7bEn+f1lNWldLn/ITNR+IYXlf79/iAhONcNzbZ6Yo6Km4no/ag/AXS02cb2X/bH22ZocSL6AFQSx3gMZhuhAMorQzDUk4zmm33XRnsJxWqXXwLDLZnMAWSCdzmdQTOVtUwvqjiLzmAKjtHPorPHqXK+T7BV7lEk7nBRyF+VQgqEeZpeBJ9MZJk42aL0fCwlZz+DLu4OSxedmcOGx9saAV/a4Sx+CtMgAAAAA", "TSLAx": "data:image/webp;base64,UklGRmgDAABXRUJQVlA4IFwDAACQFACdASpAAEAAPj0WikMiISEXCk6oIAPEtgBebst/JfyA7Pyv3gPxV/IDpo91+4v4vc8PEX43dgDxAPwA7AHmA6IHoAfsh1i/oAfsB1lX7ffs77WF3tfcuTj9QMn9wM4qNbAsKP1S/9DzK/SPovdAAni/GcllVznR52yYW346CXkcAIfaemL98uLB0ewVaxrYp5As3C5F8sxHZwkqoBZ9wVRQ1mVchIOnxFydEAD++ZMWGh3WBlbeQ/fIfvIbU11wKWpVPP5jm5vkX94lGBLHPjhCcFaDIJGCYvRFohM7LYFfg4y3aXo/R07WIqd+ifwElAVENrijBdNkhTiWsjrOs2EAHukq8Ep0Lsai55v+uY2QrJE1uDuHwbvaj974Tt1Es+TiIi/yv6Io/oe9VxlyzIlqfOcg/XqM6xvRP7FmOosafweE0jNv8A/lxQGvxAbi0spaKc8hIx0ryQoqY4OURp/S/z4NnxvPZ27ch7/fvbF3+uK/3US5a3v9z/P1qhd8Cl8niAyfz2IC86fg80WhOkWFHliIt+xzWOj8efjgAtKqi141PlPJHqweyS+slj8INlzu2I1PrsoGb/1GR2+0oF7hikK6/xT/TCnWVJNv/lbTb9mQs60mgXLLD+aptf9BPeW6rdms8XZ2fbJbdu0GL8d8zv/G3Q8Vsf1izfEHmTf1lApeysF3mJr3xzdz0jOSIlDf1OarKq/rOu7otCOfGjX4win1ExLfKDrFcbO1QbCQRl1PpthbJ1ntqc7xEl22TTYf/5Qw/ebhgsgxjP3co40oUJTdiookwCYa4smHpxQXJtTlUrjEk+JBPQqZJ6jvpJvHR3iK5+O41Lb0wh6UgCF9RBhxQdAvE+/mTBiCoGqiOns/35ETOjYIZM5V/Ex3b5xrPSrf5Lp0MpWj4CN8mlfyHGm/Z26jUxn+cv+mN76RpPdoHVCqxo/hru/8GkHm+M8zO0R3fxMW/7Uw5mPcYyj98a6frD9eSCg+qWuMRfH+zyMybUwLT/645dqbsxADwPbl6JfNBXCNruyfDEsbdpsFueqPYUR4vuuIr3zEAALzQ3khCXz93nS2yYDQMUpsARAkOHK0Fe2xMEXY1l97prcFjgZBhR9GkkR7Mj/rQBiloRv6tE0EEmogAA==", "AAPLx": "data:image/webp;base64,UklGRtoBAABXRUJQVlA4IM4BAADwCwCdASpAAEAAPj0cjEOiIaGUCgWoIAPEtIAJyXyWZ7gQYzMvIl88+ij/szAuxeUdiTBPFVUH/KjutTsvtMF8qqqRG5iztix5j5r1CcKTHHttyLB1EhjpQulX86rwstjfnym4GbEAAAD+/YPmHVqHN4pLy9ieUD6hig5kuk6BSvfMX/ZB/9PJf5mXvCbOeVacSl/XL242/w1/4yVY+bawRHs7ZVvbrbtIukG9pAn25Xy/mG0hRNXW+JxEjZtCShZ4iAEUA/T/dPy3oapHM3tW4pD6SRlz9wIkIhutJNzs/w44wXODlRLoS4ztm94xdlk6WDDZCW6qIDdeeFCX6vtAGBwgkIHuLeX/Ep5UgIxqX6mJowtgNHPCMJjJtlY/okRc3HAQuaIHltsuyhLz8sLucNG2Qn7IdsNk/JI2DXOtpTDT77gR4OQQhNjAtxroL4B8k3r9NBPwUe0mysraNfRccTet6HiFC8kfYtXv+bE1rsCHG9I/8Hn9ivywiulvm1dwdsTG2c2BgVY/f75fLeaxw/ojCMl1/6kJ8vYcA1nFtArcC2NuXK0UDz2QtqggJU2OhecaqChAvKvX/lf9acv7/9OFCxa4XpDO6QAAAAA=", "SPYx": "data:image/webp;base64,UklGRiQEAABXRUJQVlA4IBgEAAAwGACdASpAAEAAPjESiEMiISEc/iaoIAMEtgBOnKCpDxs+ifkv+AHUzcP+Dfwo54g4tdr/Fewf7o/U2/ADsIeYD+N/1j/Zf6D32+kA/rnUJ+gB5avsb/t5+xftJ9f/lS+U09esn++R4Qdof+p/kfln3zH+2fldqKuR3Z9/oT2Df4h/Qf88nfUxoN/UPksae10/NmqO9XpwWwB3ki/9PWnU7G/+LaKp9Bv6B1eQzbn9l7QJmE5oPcqKL3nOFJ1p8xvLU5Eo0DkQjQQAAP79pe/+h9fofX6H1/Q+v9YTb2REXXR2j+jje2uD+qBL42d1cUHY4e7pm6M01eU5aikwn+1VgrWNPzB4xQVVgvAu7u1bakNnniLvIV/2Qg3x0pL7Dss/aIljAO5/XUEVCY+KtScclDAbTWjtjpuTb8tianv+28e/2NOfA3js6yZmq2U7li0gatIk2FFdCea1Jez+8L4z8dnPPntC6xmjXwrABCwOGSxtyva2Qq0NdBW//EnlNbGFpkeYhPtb3cpUQWFLETO+G9v/FyQZD+Br9eim49o1QA+GKh/XrMa/xsscZJHH/6bS3S4GYvTa8xkwsp3vnO/aie8Q7vsGur2rZAYvbm+b4W8l0gSgck2x6LFtT3E8tr/ujA4DLj/GjHK84w7V/DofyXgJxX/wLaqebCoW5nVse0rIZC+CS4MQoq83yeNfHOzm4rivcMtzXsKPnkrVw/wsNoRn6Auphzb/98KyG53T80VeFKiw1Zono/QgxQ8o47R/zYGHgKNNvUbOPeaNknINL9VAEqdawY/8EfRIDR1oSnZ0ziEboOiSIKA1quDGPGcsB3urXk4QIombR7ExePNpEq1hYY+qMmcy0fx7rQEOkZmxcvmGfiR+E/y5KW9UeEHyHETfn/hxnkU/vkPjmmi6LjJos4mxdlzHKPPHuccxdYDILZWbN3UQ6i4EufEPljrzutX7IStmSKD0UzFde1gtyLqU2e9YMSXUBYFHm6WS8hS+Ry7ZZ5FHyZShMZtzpK/fL5m6b+kjxvshgQHc+sVknfYySpVVZZK/8BXLYSqn/8W30lfo9A1/XPu5O8icwKigbRDEPDOuiGJf2P3sEO06fKkp/yzKDcbYzrucuP93Ct4SpK7jPiiteJmH77B4/12ROpVOmd7xTjh+ON3RZdp3mkg6Ne0f3IDxF5G00PsNqXoNBa4iLDGeBymPXkkXtpRmBHIqLpSr6/lVWfQVr2bcS0fftVloMXDWiY61LUdWDo5gVlgUaikAYWRzla8IxEc7OEVknD3jROgsg8DC7NV1UM4Kt+9+zT5DxUFlu792SN8T0ASoTWKhaQS+519JQAu8ah9paMmTZYcokDnNveHvwDig/ubUN9p7iIe2B5EQKt61Lyf8AAAA", "GOOGLx": "data:image/webp;base64,UklGRuIDAABXRUJQVlA4INYDAADQFQCdASpAAEAAPjkYiUMiIaEZ+zYAIAOEtgBi+/kTv88+7uHhfi/uO9wH859gH4A9D7/AdQDzAfrH+qvvx+gD/b+oB/OP8B1jHoAfq76VP7XfBb+1X7Je0H//7qrZAPvTpU7FfUBnycANJrNK8e+oOnGq8eSo3wr7jRE5BswikQwLkZDcIjRe0eveyysCfUkJdiWGSgnu9sja0Hgb9eKXnU+NM9MpIHDJ2s3MXrGfL0k0QPCyEUAA/v6qUtrKP69Gg1944J17bhv16KZKUnOczAxUBOAzbGUoyW56loL9R/NeDKvaB4O5f/L/wAQVm/Yiq5iff/x0h7/SN/T+1ysaxHmhHUGZ7g6iR+/YEz9WpGyrKMEC9wAI4tZd8NhIN3a9Ki9D6W7H+nsALf6Vegfxcgl1Zs7cxoy9S3m8OyMValf+seorVFOY2PL61UzLHWaMk1YM5Q6RAGkuQi9h+041qemEd8aDmBdoj7sALl+e8mo9OTZJ7BP47QinuznmFxbyU83r/8UStw359qXU5l2bEpsycMdyMhWtODxrijKp0t3r85c6ouP9E//gPjmc8UoQ8TnyrG/i3aXBuIjRP4f2Grr99YKpY++TM01gnvff//ESUTlNuM/EFZRdFWtVPQecKtv/I0xTY4XioVnbpw5mLtLMSkIfvX53jv/ykf/I0K9vfEjVGBms9/+82nL6YBH3uhNlj4p25P8dKzN00xd//8FC48nB3KZK4u1Gi5ORTIMGcu1kMZrz324UmN7hP6T1iwMc+ivL0wP8a1ufzpIlEpA3FWMWqSDD1U3/+VBJFdeXwJeBgbutuvhukm4Imu8Uuzd0j5h5HKX5vj0RT2tWGn/3sl0nOMhQwITxj/2yv3TEOTiYncf64NUt33UJWJ5mOqTdP/9QGbnRkD7cMDehISfToEtc/86VN/ygLK1d+LOMcT4foE1/eE+h06ubN1WAjx/j1JIOoWLMqnn29zU6HC3nSc9Z8cnh3vUPooO1nLfw0TvxAlAv9Gz2s0OH/s42/jhcQdRsp8hZhOQ74S3rURdOtXK8G5+Wh2tMo4K/IqQgfFFwWP9V4S1jGra/UKh5yoAIoq+Rb/z+IVBBa0zwOCSFDOcNQtvLCj+uNWXPys/LQa3U70WoSNgGLtiqSIiS2DHSRgEuC0ECV3Aum47ne+XNiUob7xF8ywUzfram0Rs2TEoSiSWYa6jougDMc5Mb1aWu3XI6LHN+9K/VzyLW3kVwXnl5GlJs7MAE4KRLcXXeQafUsEZi8uEAE7MsEjPBrTcE645JafOkQThTLPj2CsAAAAAA", "METAx": "data:image/webp;base64,UklGRkQEAABXRUJQVlA4IDgEAABwFQCdASpAAEAAPj0WiUMiISEXDJaoIAPEtgA8nPoHGxa0GAXRl+A+3f3AfzPpAP0q3AG6Afqr//+wA9ADyrP2h+C79i/2q+AD9ornlyqW+q2J+xn6T2fc4FoAfxerIFQQzjxxfTf/d9wj9VurD+3vs1qTaGNEpOT/RQGuHZkT+7ykwnpqEKtk1O/X2palcv9+TZrichR3rySX53QfAVaEnzbjJ0uDUBwua1UJlCDEOKDt3EgA/v7dl7gzGdH3jDZhDhbC4Mt0BGNtegbFnbcp0PrRs1jr+uEidrLiuytI13X/RKZGPFjJvN6kvAXRg7ywvRLazP1PcNc5rES/C3IX5tf1elZ3/kV/w1xWqPNgsaB1yi6nxlRZd/XrQuP9DiUiuPFezc4MLf3mmt9Xi9Xr9bOpN83rHHO8t3vSghqmQKi9v3dJgNzgp/YDaGnb5kPJjcH8IOMVbSaJPWL9rApCBbAdHhPaWXmasatP/0No+tOXJPumDMD+2yF8bUnULUrcyxA91F82UC7M7H2JGbQnlRC9lu0FIS62fh6ZK0G+WZrmnOcu++SC1O1QH4iz3qJbFL/uM/IeJdYla4fENfNWaPexBqofMEIeYJoMOF+sw+zLP4eef8EwJrGsTwfK7OYAWWiDAEOY+TV6+eclOPcw0Kw2+geNnqFWobfvBT+C6E/Az3ViTU1eeNGHnAKXMljUFbR83J22DGVX87ng37ozF1j1PfZjNqDdCmsbBqT6Ev5ace2r//VZrHVnlz+I29F6Wqoze8jFaFfrVuhwT/BJ5lT/9Lh8cd/esAGCGppd1RlbHyDIfLIilI+t1/kXZcjfypqWwRXjEAMBXVn8NWGVM5Yr1X0gQelMPTgDa/9hP6Kb8X7CH5TV/6x4Jm8k4sf6Fdfk3JzMgBuokgcZtnps8h7RWlic/wCR0cuPwunpQ4G08FCOFSR9GlRMej/UhF0dbjfB+384E/n4L+j72Si04yA71ghbJjXIIthCDQd922P+mcaw/yssEqMs1eBHan7xO2ZLXj6fAAzAAbjmCn4/Ra/uEQlJWld0aml2n7qdcTHlc8Z/15/hLQMGid/W4kWgCQUwyf9+1rFe418RpUZlVqTKyA28ou8SxRw/6hquyUcopo/aVWZl3l02mtoatCJbkNg0VE+PtPEmOak00mFiWEZSL2O2fqJvdhV3Bxv9EubNzIqQQjBXcCEjPx7rZomlt5aJSbsTiAiqGKx8d+ot+U/BgOsyZIwaJ353c7scktS+TsWduLgbtBpEy4U7hEm/BneSX/LZQKKzkjheAbvMj/vFCyf55bQd7qK1+Vrw01RV8/2UtFOxWrh/3dMxyB+PZs6KWgO77Zx2ASFbiPGZ+7hzNMG3jwST4jmgefpI1z376iQvWIexNDrsi9zJCx0ymSRKuCjxx8L41CRXOOXesUYLhTjAAAA=", "MSFTx": "data:image/webp;base64,UklGRjYCAABXRUJQVlA4ICoCAADwDgCdASpAAEAAPjUUiEMiISEc/O1UIANEsQBoXI2cQ+0P4Tc26bbqJyJYYD+AfyD9SfaA/VXLAP1r9ICkAYzxpro7iiXV76T3KLX5kyydZaXgdUEEwvjQVcqvGrVQuXUcZM5aCBrXVYNjOif/8VTjDHD6tN7q7qwYVGaCUa2WAAD+/vhtQN8ztM81uHurIxSeBOJUt/az++lTIF8jLCoNgT25kYwj4ELRfxvmyMJC9Ue3C+8YTFcUBMQNnshQXIkDLZl9ZQ0tGrqAgR9j01QnFh7Mch4fIlAHUOq4kFUymsla3MaYdb+g/HV6+L2/1CWnF4U3/H8RpxZ/5X+jB+/SFIb9f/+sE3Niuvx3he25y1UowARDL+uj1plt44yA6PqnHVH95+zR/te+ITesCfcf59+2JTMC/XCn82V6v3VhARAxE5FwTxdNnkJQ/90w7cx5J7jnoSJqRwfzsjUegZtfWw71uvABUyA4gXbbX1B4rfvQ9nDWrcXM/8ZHkJKg0bC+x/7R//Pv8E7fBQIk5f4H/weEb63LX7Im80XFRexNniS2MnwrXtlcOFm46Ctz1qeZiwUW72G/phySIh4mqsHY1YI3zVXyVQoqzMzGYCa0rhodMVBZVhwbExAQUp2Pm59UWK7Vt+aoeQkfwphLU3vdesz5MkNUKn2Gg0oMr8tg1zvOsiOaMVM+J+FSCHXQTzhWH3SQLoajcC9wg9t4CWawe0qzpckQq58AAA==", "AMZNx": "data:image/webp;base64,UklGRmoEAABXRUJQVlA4IF4EAACwFwCdASpAAEAAPj0WiUMiISEY+q7YIAPEtgBdmWXf396/HT9Vfgiqj9s/AfqA7Yo8HWj+1+6P6Af03+3ewDzAP1G/1HUU/Yr1AfrH+u/swfrN7Y/qAf3jzgPYA9AD9ZvTV9iX9sP2q9mu8J/gr70xUO9RNfIhq9Pq5OvMpNq1QzYMd0vGcY3vzJJ0DesaIgvmcSRcXMM5g7134xyw+giCqXNsU/Vayq0TUm0qJPqig5i2yvMll1MVRpcPTkXFudDV5hHNAAAA/vPCZ/+9P+mTDR74ef/5YC0owHksogi9Tb63P5U9eO8GrDGi/KiT5pKIZ3egN3AQ4f2ugCDH4u+vPPcKWmpUq8eRbnWLFdqH3i+DwzVt73uRqmYNZFQTpuIkZ/kcJloYN0Oud55l3d5Hfa22c8VeuIHLzI94uy3WpdxM8QNkmlL1JJvwR80X/dKQqcx9+Je8OfDLXTnGIwd+g+AyH8YAHMoDZXPSjHfpBwqT9dkZM2lTRNwVSVpGwckitReJb86FvnDooH6b+KRbC5h57SGqJCcaLDRcPvXIYocCewk4Jak6wyvisPUn0eiXF641bTz3q2+z7ILdyBfaMxpeQp2RH7v8g3Ct+wWO3/yv4PbyI7S7K3/z/caQczEDx99zU6wwajxQiyb+1qKK1c1D37U90mqw5GToGH1oECPZnLsYixQYYu8bmLOwLOovyqnxRcdCN/V7n+6194r5ZKIulVRYwk1mMmCfTqKqnb13skWH+kqI69+heOnKdi5cvOapJegIGdMKcB32hanWgl7BlPeG9Rts06dsRtClAUeEh3Gxmd/1gHYnJjhTgGeTccaSOrFNPx1kyxGr/q+h9WtFV980YRHI+jzwIgUan9P9ZZv0ZzYrVukTm0/goc0KZqXQUCxjqH95KRLq1cQK7ArPXYX/fShOTTEA4MtRe/nu4Ep9Z0mfcdBlMBsvhEpazPCJB71zpzYDL6IXeeXRFqYqHgiqgiSTwmT5xl3y1/4HnIjK4g2W04pbzZgeeZh1oILpwpnKlOPNqUYq1388Q82QIAAcBj1kf/wd/T1DSvxuDfV+2jWQLLyllN5YG1ww+dJdY5mQ4kzfUaWr4+O8GEtdVb0r3d+N+eod7jKyMoNuVbBzRQF/pu7w9PkpoVO3WQeBafDEJUhk+LqdyDcsQvfy9mYQujPlsPVHzYWz3CrInY+v9Scptw14HyI0e2N2wSX0vTMCPYKa5WHvQvxI97mDBlCdBtt+jBw+TwZNGbqB1yx8w5e5+pW4AsXNT6REW9LzeYTBqfH5K6I/sLuV7K2r18WO5luxkdcE33ntdbPtTicu8psUZWGrZtdXz0cNcHY7KfTcJ5MEO5vFHFaq7j1Hr0Uii8vkWHgBl25GdChI2i69GTVbRDqma1jjYaBoGCwyXSqLHeQm125cA+i3FYQxYXojJNOAoNC/PZh/jZW2l/8KTXlROkX8f6+9PBJfOk4A9kNgc25tA5AAAA==", "COINx": "data:image/webp;base64,UklGRmAEAABXRUJQVlA4IFQEAABwGQCdASpAAEAAPjkWiEMiISEb+1UAIAOEtgBfQKCqvxj+bfht+3f+Z+WipfwX7c/lDl9/hH6b8qvaA+0D3AP0V/Wj+pfoB3APMB+t3+z/yXYh/wHqAf0j/gdYB6AH7Y+mT+5PwgftV+2XwCfr3//+z/313qicmufGaULcH3HWwKaN43Pob/o+4N+sX+6U8Bl/y/FGgvqgLj7Zn9cexCX2MIdgNL0cDx9jQhkV8V4fXerG5dPLkIlk2DfBhHiKVyafwgjrUOqIC9nCngTMSNWyeouHQAD++u/v/h32Sg/x+Hf/+NqUndN8bOS4f5FRFf06X+0nqG24DcD6WfTvsff/45/ddPS7lsSqkPqPljlxMPIe7vC/sB3+n+2QaF5HypvlBuNKtHVyUiS9nyF9OS8kbjmVgkbnW7Gn7Ac+XCtKA+1DSW4ZqyIIyn49LSqxt7HfGmnQn/JvLu7KpdJiHJ4tATBDtVOc2vdD5rKrEjeanKFAEz4zhl/zT1bCrpA5m6CUbkGiC0ow1R/2+6+o2MqJu2snjCeZQbrDp+q/4FCra9/N/01b4EvvZgfbfkyeCYx9Upiqt9m97ukxsIGZyzI/0iGQ6kEGtNag1/MewswaiLZmXoiI/ZYIFhnxp6Mt3VDrp/od07lPhkZYkKymHoFJOxpglKc3S6Kqmq/Ugz+Rw68mYOw3+3FgUsCUunTVf25qRcCPzBQslaBDUKe8pZBiiH68crFQhyF6e4uCxBqckr/UXzG9ETWft9hU34rD7pnGYn6l1OQ0jfgyMlR5ljdEhB15BKqTe5mAgr91p/v9dUA1gg/HSzJ4JnW1rchaZZf+KXZGNkwnS35Nhu9iKhtQZltzcomzv+zR1U7GDqXEjD9YLtq77bkjFb/OZJoGRQjBmEniuCgevKQKyxjky9KeCTFm5J3RkMPMvU226+X+dzwQ7E0o2aAqPD0RKw5FFCgS+fqwCpSnE7jvyuhkRT57qx/ew89dsjPkjgJcZDqMw627d1OibU5w/6573U2L1NSJSpee7jycsoB2vHWkPnVuVmPbkHS46/yeo7swKi2m77hrVhEdxYUMdhRCkdfmRAfVVsdD9GzKHnu4BlbIb/E4QH/pAkw6/sgGZD80j2qVZKWYqK5kdf0bkYE+rqvdOMoq2bBhBeXSRVDpCTPTz+PErjBaa4st7RrTbJi6assQX1EK1bpnlx+sDqKeEx1FOS0NcL79URc6x2Ig5MZj5OfAo2xL5rK8/zo5NJRDKQqUooyNMquqD44I6rp2LxUrA+kAb1KXrYShJRmOQYcZrI2XL5/o7Tp+qn+ArI/Fgigyhr2R9WvSf+TRukjuwGr3/PDH0OZoYlIIx437vpcPKwLp4Tn7EBB4Vb90LwzOVWfEphCh7MbDixkBAuAL/jGZ+1Y78oDdTA/LfMQ7+8IqcKslNQdZblqAa9exopO1CNlBhZdH+5hilFH9ZB+mEIBfUQwAAAAA", "GLDx": "data:image/webp;base64,UklGRjgEAABXRUJQVlA4ICwEAACwFgCdASpAAEAAPj0YikMiIaEWDAbMIAPEtQBcyqC/jtTK8d+EHslWJW+PUBtj/MB+vP7He930QHUI/rl06fsr/cB7SNy75YL1Vyj/2n8jfk32A+nbw0b9tjr/GflvzAdw94AHi7RZ+hP/seWX2+9wf9Tf9f0wCfE4Nt+jYalDyP2JiOdn7HT9RwkCO58MC56SaNqxp0/ZaPnzhntL9TXjScoIeUARA74VZLUhnLMLsAJ9zmfRaKnxkHc2DeZAAP79Fbvrl31y765d/1y7yzyVrNb2w4goDCoUa/lu3nUV27Pg5/96E78SP/3IPefLsGv1usXK6Znemhb+GyFuSI9XPOfuMEvJv7ZggGk8otozVV0M8Wr/CbmI+vSK2yMSbg/AO/AuL6EdhKYlfLCQZ3IZqTrWwyOaCkgPrhEc/KRM7UJ4q2WyYrQcnGWG/9abI5zUSmhdI5I/Oue8Nwlgo4yKx7eeDOBQnPBx4ORTJM2dQ34frDu2GHEbAOj8+62ATkvf6NtJHJSpcdVjsjr/+8GGP9wsHkURH64iUM3x2GQMhaw/vAnedqz2PK7DJ4QkwmBv/jt6JqKCh5fRn+vOgQjFdQ3LY0b3Z5ynQDL0vT3/pcFGMjl8QJ/Aw4n/Wm1fq9Cw3W+DZzNOyHfrKYqH8v3f+DyknykHLvEjiOn1boWFV41naPVwExIG2ywnkMYUb7ZvRspKRf+bvtjK/q/xWKhPuAKP/lyfC+R7WWWP7qzC1WkHlj3VTVCnPtNefD9f49BGcqag4KMI1Pd/Sj8tU/960Crw/fihPm6aJskrbWGvlhW00hAtkwGARO1wFySVaj7XEPNmAgjlITEVV2/rCqdxDfyfcsp4z4PVY9Ced/6AJcHMVtH/meCR8pF4QRA8Z/OOzxkJGsN2DNLHCMrtCdbtXqEs8DaNAddgjE0z4sgLeGohYs//ohf2BTazity8y3wSgInNXVgUKjWKD8XbhFWrV25Vv60XuQI4aOijhGf/M2qNSJk7L/ej+bMvAuUwtNB5hZZTHHLcft7OCtxflPEcii2n/d6Dk7GSuqdyexVg5EA36uC789jrx3OaydBaEjIuWOwkMiBvoGZAtpaVl8iHYaOaD05kxLQd1Y0VJQv35t7HVYz8SSEWr4Om430cJvJuDdCZRa+MH4Xt+cTdm5v8eO9ZVlT/xDQDsWqeoDpzeg3qJyG5nc+GkqbtA0fyn3kZjJh8xSp7EdKmNEteaFQjLnjiXpWAyOYS00YdJ6r8TCxf8s3733PWVe6EO8Di3n5dsSBehRgK8qA04DHdLIASXgmuJo0tKXeI6m6uAmtyK+nvX6GhHCX9p3sglNcwbcTDLPtbCrXYG8p/6TePuP0ITXUkqMRg2q0hPhtcvxoUHZGLi8kEEizBQzDFSjfURmDx6J55Zb/q5EAAAAA=", "PLTRx": "data:image/webp;base64,UklGRrgCAABXRUJQVlA4IKwCAACQEACdASpAAEAAPj0ci0QiIaESBbQgA8S0gAiKf5JZNT85+MHIDvAP47/bflA46Ph/0waKrzysID1G/77yufln9x/6X+E+Ab+R/0r/jKq/Cem4DevuKc95e8+XX2q6z0lLi9tRU6kVRUn4Oi5BjLSK4UZY9Ta7g2tFKaHEEtfNzmkTAdcCw7Ks0R+MqgAA/v6zGxSzebSfnClvg2HP2Hn4n2I8tYdA8L4AKUh61wjjigd1d0zVQ/z2hKf7Y0/RY7Ofw817JwxTirLAPB2c4GayN4Z91Yn62Z+fSxFehXDlxLzKFd9+8DmCSvO6MwLMj//qNOvQSr8yWnqieFu8RiVmgJHG8HV/qPp+6EFU+7CvP4fqb+tiIN/JtOq7LK/AMz+lTRx01WIMK3RYS37QJcH1CSq3oQHH/cvHo9mXm+X8vRVoqxc4useh8YrQGBfRnasvpR/mYpfYWMmFREyKx9HbolOitsktAV8RAwfXJy1q7dxskfaEYg0MGwXdYt98XCaxzYdJCMIlQou/GwjPxgQvIeQ5cFho6sWTgX+M0kxCIkTRKGFcDfPhPBX320OtHSfS/5qwV90xXFuGPQKI2IEUl11OFO5aGWdFrcb/9mXumHpXz9MSKRJRLkH0aMbVS5fd7CUlTcHP+ciDkN8c/YKX5VTVtrhLUN8skvr8QpWN+JkTw2qsAQUATlprbpsCKItuHZDH+m62ZhQiKkcMaiu2j7HmmUNwRJC2AcOGwYaxzShkka4e0JEENzZO6zheHnt9JlRc5MRpiu+4Aru6S7cF9U+n6k2zcND1kzi+rvCAGzTXpKGGIw3Oy2VemCGwlIGQ7lCHBId2RfYkOEgOZ5KEgyQPihqqbGY2yE5rky5QODFVFku/uunB2GzHeuXdN4yj9L1oJsn1oq2AAAA=", "QQQx": "data:image/webp;base64,UklGRv4DAABXRUJQVlA4IPIDAAAQGQCdASpAAEAAPj0aiUOiIaEWCq7MIAPEtgBcrLZ/IOiGwL4D8L/xV6fHl7udlD+qLqAeIZ+j3WA8wH3AcIB+ynWE+gB+pPqqf9H9qvgo/cL9e/gA/Xb/23WPk8j2v7z+Rv5Hc4O0//iscf/sNMB/J/9brC39l9Tn+V8TX43/dP+r7gf8k/l3+0/NvvAeiInpBzugbNZ8geGZdfaNC8wbJPfw4dgIsV1ucOl1nLDZox30ZloA1m17kHW4EQqnmOdC14njBiZvDokeo4wVKSzUAAD+/lvf8T4/E+PxPj4nxy8bxs/vvDpAuXpXotp8VDLbc4Lp+AITq+giDXAXwzwq/viMRj6m7YW22gMXuYM7hwOoYhU83NQuvBvZuBKgk4kniK8QxJofOdazV1O8QY+MP748TBhXBlP9Q8Z/f/qxRUdmG/ZxvuqNKFt9DsmnaOJkjA4BxnjeAUJWMkuvJt32rtACNeVwvEvnWhJR6I9vhDdT/wP+vfADwczdY/WIrl2zM55ZQfSfwN4GJClbY1Yl7G3WZjHEDl5rflbKqWWaf/eUpsZRo49V3Wc6/jbc2HMHaXJ9IrAu/AUjzQ9FWExBSx/iyefk17ICwo47rm9XGXeMnpx/4Gv2zFLYhw4k26efHtasNQVh3zkH3FuDrUfAmGa6TIIsJ4lchQQ/nSym6bxao1XsylAok8LLh7ZWRhq+CRRlsggIgiu/wOmsJGfCYsVdj3yHt/xz8aRNJnbLq5LX/q6DIN4HVq4q2nXD6+X+YyLh85eBoyAdXH5ClnEwhyRStyvMjs4Fq/09QPE/wzY4m60Ji5h4fxyqz7EGMY4+HYa47rn24Cc+T0S72DqmskOOTCSd59/7n2tKO1rX6HWG/35BRp1qclxUvEkpJvM47e+AIlGt97JkNvLNReYhHkXgs2nz8Gg1Q4872e7vxefF2Hf8nir7xR3TUUdZ6q/UBmBiSy71ph8MO9j3u80/Osv4el4chR01IBVynW9cet+OluUi0sc2iyWKLduRB6yRB0mvUB84suBXjU+v2yijqXYWluprDl3jrz+jPvd13fs6vOZqcr4MVaEFAe53YiCx9uu+PFDPs7oIP2U/EqyYqzjz+sw87FRTGdi2Ssl2Ndysn/TIIEfHFEy+FFCzOrxNcBDbHx0xqD6o1jagwoRjB7m1lcHnbgAQPQDnH+DevWNh8Bu3i1qHlBNFSQZ1CVSAd6Exy6G2bzY5OTHROE35/VhJi4grgSw3wD+COmouqWQ7BS3JSVcIcghC2ZCi8UlP0OLgZxsgJN79UltBqeLD3fZpmdgbkOYDqvnRHQikwvbroedglWzWf8NpEjsZ4KAAAA==", "SPCX": "data:image/webp;base64,UklGRqwBAABXRUJQVlA4IKABAADwCwCdASpAAEAAPj0cjEQiIaETCq04IAPEtIBp0kK2YDTcoa/smYdx0f82tgUujx1/H//A9wD+O/z7/EcDh+qpWBAW4CN5bYY9T02uO//oiwteH7BvLk/3Z/Yrp9FZj1IOXOm5IPYgAAD+/WO89Er/23mSboX8xasuWxZgVyLUZptnok9uHXz1zdP7dEek9N8aSTbQ0zfAbHD8U/85j0ILJ7MLipGAceDvR2MVM8/T1z4nfsGXPCN7X5dunD8Q1/BltY7/fif7vIfwPs+mJOm8Zflmj+MK/X6WMaHimyPTTSKNXe0paa2otekEBDg41jc6vp9/1J1IriROIYK8aHrl+Z2kd/aBmnknLDBKjVcmycm8Zen6XkyqJLEtQZfhyBMWnbBofmBns1mADj/2PN3/mMyzGlrLFpfJt5/x7qIoutT7P/ol5VJsRqv+EhBZ/5HiV5ViRIbj/Vk/yNPyA0vJsh//WOGCIWwgskuv9t5X/KQ8lr0F5/aCaBwJq/ntlOqbc5RD1CGeHK617XOE7hLFlm10RzB/s5bAapvkZ1SUAA==", "OPENAI": "data:image/webp;base64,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", "ANTHROPIC": "data:image/webp;base64,UklGRm4FAABXRUJQVlA4IGIFAABwGgCdASpAAEAAPj0aikMiIaEWDVYAIAPEtQBdmYl70+K+QD5E63/ivo53rWiPOt5l9MPoY/DHsAfqH5gHqA8wHQZ/zHoq9RN6AHly+zR5GeaAdPLwp8gvrj2Jyor4f8lOQ3XO/IDgmOT/y7/LcY/bVcZvHn6D3+l5TfoX/qf4r4Bv5L/Uv919sa2n8GT0lvv8TQ2TFjHxHAdoTYxWLKvEAhCrzJ05+D4fK0vUuo5qnInbOl2Z+Nqs7MDlMXuZCsiOpAzr2wLfK+2V6IpAAU+JUP/vW/eP5QpFZ8AAAP7uASxy42TDp2yvTG4p82R7WueGgg0I+TNs5hqv/ru93K7liiZPIcIf/2BTAVkNWnVOT7aRrsjlfZgZ/3BE0x+7nzvARB37BiAkmK6U6X6+FXsLk+Dmvob/kH70bV0ju6CB6ZatZkrg+pVNna9hxq5LupAErnHM/45G/ZnqsvkKZRCW/WcNvp51kf59J7gyhA6XSu8VJC7JqaceOXCorpzK6R0bW/YDql3fKBPwhy5gtbAr39C8x4h5LJTl9O3QBlZMmJE/7dQs3cQg40eC8fdUcfZOpU2YCe7TbMLO+3LrDkf6ML6qlpxp5KtgNahbBCVtny/mzjstsGr+skeJG/HWCfC8tjzG/yonm1GZtspmIN0YrWrBt8VSfEds5/8YZdSCaH213UBKGQwC+/HrMcodz4eC/SEqJYv/k2/9gX5XC7lQ2KPT/7jkPfjtar7svvj/kWgDbyQ1AApvI0tLgCsGFDONx+dH0+4P9chNte9/Fly1Zc3/oi84dwYn52altDMlyLBN1a2P5H2sOFmecfANm7jBp8vrdu+nC/O5bv0JwlfRomSz+Eq7ZSikKKfS+cgd+U716fYb3/Fmfukg8x+TwW7DTKVPhgI/K7jQG2RfpbKoRRX1GP9JsSpy0CqVpMluBP5sWWwqa7OuWq5ptEvYEc2MN61a2Euv/xdATa0KNJFHB9SbXXV8vXz1L45D935ni45uUaABpwfw0jdfACir+4Z/4zXTOyc0O0Vfx1b/Q81zpk9zUHj8YZEP/0tToTee4QjMpNJ+cRMdhwAtGaJWFiIdwmeaqS7ZMzr467zaleUQArUfTP+6WHFUST/NS397p9X5UZVIRb6bMlo7sPw5/krR+KvtsZqy6Idatx4R7D15Gj8Jvb0cyh5g7/T5kFyY3dei56P3Xn/+eZkzk1IWnqjj/HvtHdoJsHk3vBGB3oHTFuuemoskBDyYMb4kH5rp0nKFtIsSg0OJqcBI/xeXpn8Ffzr7Jh3J5IA9cssOlIVMs8QgLDd9TgPaZGzbf3Odi+izns02MNS8uEoIeRB+3zNNxvKMUUWxj8neSpuNCaXUoDJLgT1PDYSL8Jx1eujwQpH7GiteM8+Bq88yz/YsjUdl0C5CCG7DB6Xh/emiWg9yjnlCHjWbL0+2S2+8MarYWiZeuhPGmUhMP/6nQ6n12yoyvVtuMoJ9dMgXXfHOp5Pz87+GPD8MGPKqyhCpq3/VqHcd90x4oD1Z6Wmcrye/8gsl89aBzmtguF8M0gjztExJhnPZyGcRrcy/XjSFDG3c17V9hnFlMwl+q6VYjMiJEFGskm4RHfcjgqAu4oDR1HQi0REE8JWDnI9O3iHHnTgiaFNDw6ENphkUTXcKE/UuCeK9BrXMohSOx7o1O6Uho2iFLwY/CFQdy9LbVMwrodLXffqSIcDjjOJR95EPf/NUvBDRxgFdxZsv3Q4q+W67M6EZd+igtEcEe+Sx9xMZGpgI3SeZDx/MDEwBan7QOuQYfga7kAdvguFyH2wofFdz9Sq6cr4wA+AerDRUHl4PNQjSeuAA", "SOL": "data:image/webp;base64,UklGRuQBAABXRUJQVlA4INgBAACQCwCdASpAAEAAPj0Yi0OiIaEWDVRoIAPEoAdwX2vihdwjB2EB9x3qKbgz9Xv9V1dnnAdYBz1v7AfBb+1X7Y+1QYAKZN5UfncqLIekG5Ej2v/ei9RrbQ9KkEiUEqwOpZRVeorsgAD+/qU3y/pqoH/kymqoq8qhUZSik3iPV0cavG1dmRvu69/Yz1ljpAQ9QhFPhkf+RMAn994gR2Alq4LRXuYLv/8kQPTA82kIHhUSl6QfaJMLusN7///DX3pF4oPDAf16i0TwC99RHTLikf1ohZwDGlf5xqQWi6wiOb7LTMcQM8twxyp/dmgaru5iw6E7FTt0rsA89Ijo8+4+kViEw1VvJnSk06KWjPob10WyIFobr/1GluO/yx+6lJ3pnP/+cwnZa3OtW12tISfajFcrSayKOtnq5O5zbYR5Ns+9ozyCBFAjVx6a0KAEATf/1sv/j0PIJtLX9l/5qkHR54R4NJ3lf4fzNhbPM137tU/pvm4/w0gRR4kG+2UYTcN2FUiBXGizt2suhy08zNt6nm0If6szxbHBEbAXYVgwzTs4lHiwTfbQ57hWkpjT5pyNA/vDf96GI7ss/HCwzPaZLsWN+TJaan+BmxdtfT8hxWRv+hty6iSgAAAA", "USDC": "data:image/webp;base64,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", "JUP": "data:image/webp;base64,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", "PUMP": "data:image/webp;base64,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"};
 
-    const CA_HOTC = 'HVMwQ1vfDS9wEesQ8FVLkKDsKJ6ALMtGm5k7n11Gpump';
+    const CA_HOTC = 'HVMwQ1vfDS9wEesQ8FVLkKDsKJ6ALMtGm5k7n11Gpump'; // demo id used for the example $hOTC page
+    const CA_LIVE = ''; // set the real $hOTC contract address here at launch
 
     const CATALOG = [
       { mint: 'nvdax', symbol: 'NVDAx', name: 'NVIDIA', kind: 'stocks', price: 142.80, change: +3.42, color: '#76B900', receipt: true },
@@ -430,7 +466,7 @@
     ];
 
     const state = {
-      wallet: null, route: 'home', coinMint: CA_HOTC, privacyView: 'public', catTab: 'all', calcVol: 250000,
+      wallet: null, route: 'home', coinMint: CA_HOTC, privacyView: 'public', catTab: 'all', catAll: false, calcMode: 'hold', calcPos: 500, calcMcap: 500000, calcVol: 250000,
       exploreTab: 'trending', exploreSearch: '', exploreRewardFilter: 'all', exploreSort: 'mcap',
       form: { name: '', symbol: '', desc: '', x: '', web: '', imgData: '', firstBuy: 0, quote: 'SOL', rewards: ['NVDAx'], rewardTab: 'all', rewardSearch: '' },
       myDesks: [{ serial: '#042', vault: [{ symbol: 'NVDAx', amt: '0.412', usd: 58.83, receipt: true }, { symbol: 'SPYx', amt: '0.074', usd: 44.70, receipt: true }] }],
@@ -532,7 +568,7 @@
           </div>
 
           <div class="mt-3">
-            <div class="text-[10px] mono uppercase text-[#8F847B] mb-1.5">Paid in (via Ring)</div>
+            <div class="text-[10px] mono uppercase text-[#8F847B] mb-1.5">Pays holders in</div>
             <div class="flex flex-wrap gap-1.5">${rwHtml}</div>
           </div>
 
@@ -587,14 +623,14 @@
                   </h1>
 
                   <p class="mt-6 text-[17px] leading-[1.6] text-[#C4B9B0] max-w-[34rem]">
-                    Every trade on pump.fun turns creator fees into NVIDIA, Tesla and OpenAI, then pays holders through <span class="text-[#F6F0EA] font-semibold">Helius Privacy Rings</span>, so wallet trackers see nothing.
+                    Every trade on pump.fun pays a creator fee. hOTC turns those fees into NVIDIA, Tesla and OpenAI and sends them to holders through <span class="text-[#F6F0EA] font-semibold">Helius Privacy Rings</span>. Trackers can see you hold. They can’t see what you got paid.
                   </p>
 
                   <div class="mt-9 flex flex-wrap items-center gap-3">
                     <a href="#/launcher" class="btn-primary px-7 h-12 inline-flex items-center text-[13px]">Launch coin</a>
-                    <a href="#/desks" class="btn-secondary px-6 h-12 inline-flex items-center text-[13px]">[ Mint desk ]</a>
-                    <a href="#/explore" class="hero-link mono text-[12px] tracking-[0.08em] uppercase text-[#C4B9B0] px-2 h-12 inline-flex items-center">Explore live <span class="ml-2">→</span></a>
+                    <button data-scroll="how" class="btn-secondary px-6 h-12 inline-flex items-center text-[13px]">[ How it works ]</button>
                   </div>
+                  <p class="mt-6 text-[13.5px] text-[#8F847B]"><span class="text-[#4ADE80]">●</span>&nbsp; Holding a coin? You’re paid automatically. Nothing to claim.</p>
                 </div>
 
                 <!-- Privacy Ring stage -->
@@ -624,31 +660,188 @@
                 ${[...CATALOG, ...CATALOG].map(t => `<span class="inline-flex items-center gap-2 px-5"><span class="text-[#C4B9B0]">${t.symbol}</span><span>$${t.price.toFixed(2)}</span><span class="${t.change >= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'}">${t.change >= 0 ? '+' : ''}${t.change.toFixed(2)}%</span><span class="text-[#2B201B] pl-3">/</span></span>`).join('')}
               </div>
             </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 mono text-[11px] tracking-[0.1em] text-[#8F847B]">
+              <span>BUILT ON <span class="text-[#C4B9B0]">HELIUS PRIVACY RINGS</span></span><span class="text-[#2B201B]">/</span>
+              <span>LAUNCHES ON <span class="text-[#C4B9B0]">PUMP.FUN</span></span><span class="text-[#2B201B]">/</span>
+              <span>PAID IN <span class="text-[#C4B9B0]">TOKENIZED STOCKS</span></span><span class="text-[#2B201B]">/</span>
+              <span><span class="text-[#C4B9B0]">NOTHING</span> TO CLAIM</span>
+            </div>
           </div>
         </section>
 
-        <!-- 01 · LIVE ON hOTC -->
-        <section class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-6">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div class="max-w-xl">
-              <div class="text-xs mono text-[#E84125] uppercase tracking-wider mb-1">01 · Live Markets</div>
-              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Streaming private stock rewards now</h2>
-              <p class="text-sm text-[#9E9289] mt-1">Real pump.fun coins routing creator fees into off-book stock payouts every 60 seconds.</p>
+        <!-- HOW IT WORKS (light) -->
+        <section id="how" class="how-light relative border-b border-[#D9D4CF]">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6">
+              <div class="mono text-[11px] tracking-[0.14em] text-[#C2361C] mb-4">[ HOW IT WORKS ]</div>
+              <h2 class="text-3xl sm:text-[44px] font-extrabold tracking-[-0.02em] leading-[1.05] text-[#0A0706]">Hold the coin.<br><span class="text-[#D63A1F]">Get paid in stocks.</span></h2>
+              <p class="mt-5 text-[16px] leading-relaxed text-[#4A3F38] max-w-lg">No staking, no claiming, no extra steps. Holding an hOTC coin is enough.</p>
+              <ol class="mt-8 space-y-0 border-t border-[#D9D4CF]">
+                ${[
+                  ['01', 'Someone trades the coin on pump.fun', 'Every buy and sell pays a small creator fee.'],
+                  ['02', 'Fees buy tokenized stocks', 'NVIDIA, Tesla, OpenAI and more, picked by the coin’s creator.'],
+                  ['03', 'Holders get 67.5% of the fees', 'Split by how much of the coin you hold. Hold at least $20 to qualify.'],
+                  ['04', 'Paid to your wallet, privately', 'Sent automatically once your share reaches $2, through Helius Privacy Rings.'],
+                ].map(([n, t, d]) => `
+                  <li class="flex gap-5 py-4 border-b border-[#D9D4CF]">
+                    <span class="mono text-[12px] font-bold text-[#D63A1F] pt-1 w-6 shrink-0">${n}</span>
+                    <div><div class="font-bold text-[17px] text-[#0A0706]">${t}</div><div class="text-[14.5px] text-[#5C5048] mt-0.5">${d}</div></div>
+                  </li>`).join('')}
+              </ol>
+              <p class="mt-6 mono text-[11.5px] text-[#7A6D64] leading-relaxed">Why “OTC”? It stands for over the counter: deals done off the public tape. Your payouts work the same way.</p>
             </div>
-            <a href="#/explore" class="btn-secondary px-4 py-2 text-xs shrink-0">[ Explore All Coins → ]</a>
+            <div class="lg:col-span-6">
+              <div class="how-device p-3 sm:p-4">
+                <div class="relative bg-[#0A0706] overflow-hidden">
+                  <video class="w-full h-auto block aspect-square" src="assets/hotc-explainer.mp4" poster="assets/hotc-explainer-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+                </div>
+                <div class="flex items-center justify-between mt-3 px-1 mono text-[10.5px] tracking-[0.1em] text-[#6B5F57]">
+                  <span><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#D63A1F] mr-2 align-middle"></span>EXPLAINER · 26s</span>
+                  <span>EXAMPLE NUMBERS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WHERE EVERY FEE GOES + CALCULATOR -->
+        <section class="reveal border-b border-[#241B17] bg-[#0F0B09]">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="mono text-[11px] tracking-[0.14em] text-[#E84125]">[ WHERE EVERY FEE GOES ]</div>
+              <h2 class="text-3xl sm:text-[40px] font-extrabold tracking-[-0.02em] leading-[1.08]">What would a coin<br>pay you?</h2>
+              <p class="text-[15px] text-[#C4B9B0] leading-relaxed max-w-lg">Every minute, a coin’s creator fees are collected, split four ways and paid out privately. Most of it goes straight to holders.</p>
+
+              <div class="crt-shell p-2">
+                <div id="circuitBox" class="crt-glass p-4" style="--flow-speed:${flowSpeed}">
+                  <svg viewBox="0 0 460 155" fill="none" class="w-full h-auto">
+                    <rect x="165" y="6" width="130" height="28" fill="#181210" stroke="#E84125" stroke-width="1.5"/>
+                    <text x="230" y="24" text-anchor="middle" fill="#F6F0EA" font-family="monospace" font-size="10" font-weight="700">CREATOR FEES</text>
+                    <line x1="230" y1="34" x2="230" y2="62" stroke="#2B201B" stroke-width="2"/>
+                    <line x1="230" y1="34" x2="230" y2="62" stroke="#E84125" stroke-width="2" class="flow-line"/>
+                    <line x1="58" y1="62" x2="402" y2="62" stroke="#2B201B" stroke-width="2"/>
+                    <path d="M230 62 H58 V96" stroke="#E84125" stroke-width="2.5" class="flow-line"/>
+                    <path d="M230 62 H172 V96" stroke="#F6F0EA" stroke-width="1.8" class="flow-line"/>
+                    <path d="M230 62 H288 V96" stroke="#FF7A55" stroke-width="1.8" class="flow-line"/>
+                    <path d="M230 62 H402 V96" stroke="#8F847B" stroke-width="1.8" class="flow-line"/>
+                    <rect x="10" y="96" width="96" height="50" fill="#140F0D" stroke="#E84125"/>
+                    <text x="58" y="118" text-anchor="middle" fill="#E84125" font-family="monospace" font-size="13" font-weight="700">67.5%</text>
+                    <text x="58" y="135" text-anchor="middle" fill="#C4B9B0" font-family="monospace" font-size="9">HOLDERS</text>
+                    <rect x="124" y="96" width="96" height="50" fill="#140F0D" stroke="#352822"/>
+                    <text x="172" y="118" text-anchor="middle" fill="#F6F0EA" font-family="monospace" font-size="13" font-weight="700">10%</text>
+                    <text x="172" y="135" text-anchor="middle" fill="#C4B9B0" font-family="monospace" font-size="9">DESK HOLDERS</text>
+                    <rect x="240" y="96" width="96" height="50" fill="#140F0D" stroke="#352822"/>
+                    <text x="288" y="118" text-anchor="middle" fill="#FF7A55" font-family="monospace" font-size="13" font-weight="700">10%</text>
+                    <text x="288" y="135" text-anchor="middle" fill="#C4B9B0" font-family="monospace" font-size="9">BUYBACK+BURN</text>
+                    <rect x="354" y="96" width="96" height="50" fill="#140F0D" stroke="#352822"/>
+                    <text x="402" y="118" text-anchor="middle" fill="#C4B9B0" font-family="monospace" font-size="13" font-weight="700">12.5%</text>
+                    <text x="402" y="135" text-anchor="middle" fill="#8F847B" font-family="monospace" font-size="9">PRIVACY &amp; OPS</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payout calculator -->
+            <div class="lg:col-span-6">
+              <div class="crt-shell p-2">
+                <div class="crt-glass p-6 space-y-5">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="seg" role="tablist">
+                      <button data-cmode="hold" class="cmode-btn ${state.calcMode === 'hold' ? 'on' : ''}">I'm holding</button>
+                      <button data-cmode="launch" class="cmode-btn ${state.calcMode === 'launch' ? 'on' : ''}">I'm launching</button>
+                    </div>
+                    <span class="text-[10.5px] mono text-[#8F847B] hidden sm:inline">ESTIMATE · 1% CREATOR FEE</span>
+                  </div>
+
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs mono">
+                      <span class="text-[#C4B9B0]">COIN'S DAILY VOLUME</span>
+                      <span id="calcVolLabel" class="text-lg font-bold text-[#F6F0EA]">${fmtUsd(v)}</span>
+                    </div>
+                    <input id="calcSlider" type="range" min="10000" max="2000000" step="10000" value="${v}" class="w-full" />
+                  </div>
+
+                  <div id="holdInputs" class="grid grid-cols-2 gap-4 ${state.calcMode === 'hold' ? '' : 'hidden'}">
+                    <label class="block space-y-1.5">
+                      <span class="text-[10.5px] mono text-[#8F847B] block">YOUR POSITION</span>
+                      <select id="calcPos" class="calc-sel">${[20, 100, 250, 500, 1000, 2500, 5000].map(n => `<option value="${n}" ${state.calcPos === n ? 'selected' : ''}>$${n.toLocaleString()}</option>`).join('')}</select>
+                    </label>
+                    <label class="block space-y-1.5">
+                      <span class="text-[10.5px] mono text-[#8F847B] block">COIN MARKET CAP</span>
+                      <select id="calcMcap" class="calc-sel">${[100000, 250000, 500000, 1000000, 5000000].map(n => `<option value="${n}" ${state.calcMcap === n ? 'selected' : ''}>${fmtUsd(n)}</option>`).join('')}</select>
+                    </label>
+                  </div>
+
+                  <div id="holdOut" class="pt-4 border-t border-white/10 ${state.calcMode === 'hold' ? '' : 'hidden'}">
+                    <div class="flex items-end justify-between gap-4">
+                      <div>
+                        <div class="text-[10.5px] mono text-[#8F847B]">YOU'D EARN ABOUT</div>
+                        <div class="mt-1"><span id="calcMine" class="text-4xl font-extrabold text-[#FF7A55] mono">$0</span><span class="text-sm text-[#C4B9B0] ml-1.5">/ day</span></div>
+                      </div>
+                      <div class="text-right">
+                        <div class="text-[10.5px] mono text-[#8F847B]">PER MONTH</div>
+                        <div id="calcMineMo" class="text-lg font-bold mono text-[#F6F0EA] mt-1">$0</div>
+                      </div>
+                    </div>
+                    <p class="text-[11.5px] text-[#8F847B] mt-3 leading-relaxed">Paid in the coin's chosen stocks. Your share = your position ÷ market cap. Estimate only; real payouts depend on volume.</p>
+                  </div>
+
+                  <div id="launchOut" class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 ${state.calcMode === 'launch' ? '' : 'hidden'}">
+                    <div class="p-3 bg-[#140F0D] border border-[#2B201B]">
+                      <div class="text-[10px] mono text-[#8F847B]">TO HOLDERS</div>
+                      <div id="calcHolders" class="text-lg font-bold mono text-[#E84125] mt-1">${fmtUsd(toHolders)}</div>
+                    </div>
+                    <div class="p-3 bg-[#140F0D] border border-[#2B201B]">
+                      <div class="text-[10px] mono text-[#8F847B]">TO DESKS</div>
+                      <div id="calcDesks" class="text-lg font-bold mono text-[#F6F0EA] mt-1">${fmtUsd(toDesks)}</div>
+                    </div>
+                    <div class="p-3 bg-[#140F0D] border border-[#2B201B]">
+                      <div class="text-[10px] mono text-[#8F847B]">BUYBACK+BURN</div>
+                      <div id="calcBurn" class="text-lg font-bold mono text-[#FF7A55] mt-1">${fmtUsd(toBuyback)}</div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <span id="calcFoot" class="text-xs text-[#8F847B]">${state.calcMode === 'hold' ? 'Hold at least $20 to qualify.' : 'Per day, for one coin at this volume.'}</span>
+                    <a href="#/launcher" class="btn-primary px-4 py-2 text-xs">Launch a coin</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXAMPLE COINS -->
+        <section class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-20 space-y-7">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="max-w-2xl">
+              <div class="mono text-[11px] tracking-[0.14em] text-[#E84125] mb-3">[ EXAMPLE COINS ]</div>
+              <h2 class="text-3xl sm:text-[40px] font-extrabold tracking-[-0.02em] leading-[1.08]">What a live hOTC coin looks like.</h2>
+              <p class="text-[15px] text-[#9E9289] mt-3">These are example coins with sample numbers. Real launches will show up here as soon as they go live.</p>
+            </div>
+            <a href="#/explore" class="btn-secondary px-4 py-2 text-xs shrink-0">[ Explore coins → ]</a>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${COINS.map(renderCoinCard).join('')}
+            ${COINS.filter(c => !c.own).slice(0, 3).map(c => `<div class="relative">${renderCoinCard(c)}<span class="ex-tag">EXAMPLE</span></div>`).join('')}
+            <a href="#/launcher" class="first-launch group flex flex-col justify-between p-5 border border-dashed border-[#E84125]/60 bg-[#E84125]/[0.05] hover:bg-[#E84125]/[0.09] transition min-h-[220px]">
+              <div>
+                <div class="mono text-[10.5px] tracking-[0.12em] text-[#FF7A55]">SPOT #1 IS OPEN</div>
+                <div class="text-xl font-extrabold mt-3 leading-tight">Be the first<br>launch on hOTC.</div>
+                <p class="text-[13.5px] text-[#C4B9B0] mt-2">Pick the stocks, launch on pump.fun, and your holders start getting paid.</p>
+              </div>
+              <span class="mono text-[12px] font-bold text-[#E84125] mt-4 group-hover:translate-x-1 transition">LAUNCH A COIN →</span>
+            </a>
           </div>
         </section>
 
-        <!-- 02 · TWO WAYS IN -->
+        <!-- LAUNCH OR OWN A DESK -->
         <section class="reveal bg-[#0D0908] border-y border-[#241B17]">
-          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-6">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 space-y-7">
             <div>
-              <div class="text-xs mono text-[#E84125] font-bold uppercase tracking-wider mb-1">02 · Choose Your Role</div>
-              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F6F0EA]">Two ways into the Ring.</h2>
-              <p class="text-sm text-[#9E9289] mt-1 max-w-xl">Deploy a coin that pays its holders in stocks, or hold a Desk pass to earn from every coin launched on hOTC.</p>
+              <div class="mono text-[11px] tracking-[0.14em] text-[#E84125] mb-3">[ TWO WAYS TO EARN ]</div>
+              <h2 class="text-3xl sm:text-[40px] font-extrabold tracking-[-0.02em] leading-[1.08] text-[#F6F0EA]">Launch a coin or own a Desk.</h2>
+              <p class="text-[15px] text-[#9E9289] mt-3 max-w-xl">Launch a coin that pays its holders in stocks, or own a Desk and earn a cut of every coin launched on hOTC.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <!-- Launcher Visual Card -->
@@ -680,10 +873,10 @@
                 </div>
                 <div class="p-6 space-y-2">
                   <div class="flex items-center justify-between">
-                    <h3 class="text-lg font-bold text-[#F6F0EA] group-hover:text-[#FF7A55] transition">Private Launcher</h3>
+                    <h3 class="text-lg font-bold text-[#F6F0EA] group-hover:text-[#FF7A55] transition">Launch a coin</h3>
                     <span class="text-xs mono font-bold text-[#E84125]">OPEN LAUNCHER →</span>
                   </div>
-                  <p class="text-sm text-[#9E9289] leading-relaxed">Deploy on pump.fun via a fresh hOTC wallet so your personal address stays off-chain. Pick up to 10 stocks—every holder payout is sealed automatically.</p>
+                  <p class="text-sm text-[#9E9289] leading-relaxed">Launch on pump.fun from a fresh hOTC wallet, so the coin can’t be traced back to your main wallet. Pick up to 10 stocks to pay your holders in.</p>
                 </div>
               </a>
 
@@ -716,113 +909,25 @@
                 </div>
                 <div class="p-6 space-y-2">
                   <div class="flex items-center justify-between">
-                    <h3 class="text-lg font-bold text-[#F6F0EA] group-hover:text-[#FF7A55] transition">Sealed Desks</h3>
+                    <h3 class="text-lg font-bold text-[#F6F0EA] group-hover:text-[#FF7A55] transition">Own a Desk</h3>
                     <span class="text-xs mono font-bold text-[#E84125]">SEE DESKS →</span>
                   </div>
-                  <p class="text-sm text-[#9E9289] leading-relaxed">Own a Desk NFT with a built-in encrypted vault. 10% of fees from every coin launched on hOTC flow into the Desk Pot, crediting every live Desk equally each round.</p>
+                  <p class="text-sm text-[#9E9289] leading-relaxed">A Desk is an NFT that earns a cut of every launch. 10% of all fees on hOTC go to Desk holders, split equally every round and paid in stocks.</p>
                 </div>
               </a>
             </div>
           </div>
         </section>
 
-        <!-- 03 · WHERE EVERY FEE GOES + ANIMATED CIRCUIT + CALCULATOR -->
-        <section class="reveal border-b border-[#241B17] bg-[#0F0B09]">
-          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-6 space-y-5">
-              <div class="text-xs mono text-[#E84125] uppercase tracking-wider">03 · Automated Fee Routing</div>
-              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Every trade fuels private stock payouts.</h2>
-              <p class="text-sm text-[#C4B9B0] leading-relaxed">
-                Creator fees are swept every ~60 seconds, split into four deterministic streams, and sealed in the Ring before reaching holder wallets or Desk vaults.
-              </p>
-
-              <!-- Animated Signal-Flow Circuit Diagram -->
-              <div class="crt-shell p-2">
-                <div id="circuitBox" class="crt-glass p-4" style="--flow-speed:${flowSpeed}">
-                  <svg viewBox="0 0 460 155" fill="none" class="w-full h-auto">
-                    <rect x="165" y="6" width="130" height="28" fill="#181210" stroke="#E84125" stroke-width="1.5"/>
-                    <text x="230" y="24" text-anchor="middle" fill="#F6F0EA" font-family="monospace" font-size="10" font-weight="700">CREATOR FEE BUS</text>
-                    <line x1="230" y1="34" x2="230" y2="62" stroke="#2B201B" stroke-width="2"/>
-                    <line x1="230" y1="34" x2="230" y2="62" stroke="#E84125" stroke-width="2" class="flow-line"/>
-                    <line x1="58" y1="62" x2="402" y2="62" stroke="#2B201B" stroke-width="2"/>
-                    <path d="M230 62 H58 V96" stroke="#E84125" stroke-width="2.5" class="flow-line"/>
-                    <path d="M230 62 H172 V96" stroke="#F6F0EA" stroke-width="1.8" class="flow-line"/>
-                    <path d="M230 62 H288 V96" stroke="#FF7A55" stroke-width="1.8" class="flow-line"/>
-                    <path d="M230 62 H402 V96" stroke="#8F847B" stroke-width="1.8" class="flow-line"/>
-                    <rect x="10" y="96" width="96" height="50" fill="#140F0D" stroke="#E84125"/>
-                    <text x="58" y="118" text-anchor="middle" fill="#E84125" font-family="monospace" font-size="13" font-weight="700">67.5%</text>
-                    <text x="58" y="135" text-anchor="middle" fill="#C4B9B0" font-family="monospace" font-size="9">HOLDERS</text>
-
-                    <rect x="124" y="96" width="96" height="50" fill="#140F0D" stroke="#352822"/>
-                    <text x="172" y="118" text-anchor="middle" fill="#F6F0EA" font-family="monospace" font-size="13" font-weight="700">10%</text>
-                    <text x="172" y="135" text-anchor="middle" fill="#C4B9B0" font-family="monospace" font-size="9">DESK POT</text>
-
-                    <rect x="240" y="96" width="96" height="50" fill="#140F0D" stroke="#352822"/>
-                    <text x="288" y="118" text-anchor="middle" fill="#FF7A55" font-family="monospace" font-size="13" font-weight="700">10%</text>
-                    <text x="288" y="135" text-anchor="middle" fill="#C4B9B0" font-family="monospace" font-size="9">BUYBACK</text>
-
-                    <rect x="354" y="96" width="96" height="50" fill="#140F0D" stroke="#352822"/>
-                    <text x="402" y="118" text-anchor="middle" fill="#C4B9B0" font-family="monospace" font-size="13" font-weight="700">12.5%</text>
-                    <text x="402" y="135" text-anchor="middle" fill="#8F847B" font-family="monospace" font-size="9">RING PROVER</text>
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive Payout Estimator -->
-            <div class="lg:col-span-6">
-              <div class="crt-shell p-2">
-                <div class="crt-glass p-6 space-y-5">
-                  <div class="flex items-center justify-between text-xs mono">
-                    <span class="text-[#FF7A55]">PRIVATE PAYOUT SIMULATOR</span>
-                    <span class="text-[#8F847B]">1% CREATOR FEE</span>
-                  </div>
-
-                  <div class="space-y-2">
-                    <div class="flex items-center justify-between text-xs mono">
-                      <span class="text-[#C4B9B0]">DAILY TRADING VOLUME</span>
-                      <span id="calcVolLabel" class="text-lg font-bold text-[#F6F0EA]">${fmtUsd(v)}</span>
-                    </div>
-                    <input id="calcSlider" type="range" min="10000" max="2000000" step="10000" value="${v}" class="w-full" />
-                    <div class="flex justify-between text-[11px] mono text-[#8F847B]">
-                      <span>$10K</span><span>$500K</span><span>$1M</span><span>$2M</span>
-                    </div>
-                  </div>
-
-                  <div class="grid grid-cols-3 gap-3 pt-2 border-t border-white/10">
-                    <div class="p-3 bg-[#140F0D] border border-[#2B201B]">
-                      <div class="text-[10px] mono text-[#8F847B]">TO HOLDERS</div>
-                      <div id="calcHolders" class="text-lg font-bold mono text-[#E84125] mt-1">${fmtUsd(toHolders)}</div>
-                    </div>
-                    <div class="p-3 bg-[#140F0D] border border-[#2B201B]">
-                      <div class="text-[10px] mono text-[#8F847B]">TO DESKS</div>
-                      <div id="calcDesks" class="text-lg font-bold mono text-[#F6F0EA] mt-1">${fmtUsd(toDesks)}</div>
-                    </div>
-                    <div class="p-3 bg-[#140F0D] border border-[#2B201B]">
-                      <div class="text-[10px] mono text-[#8F847B]">$hOTC BURN</div>
-                      <div id="calcBurn" class="text-lg font-bold mono text-[#FF7A55] mt-1">${fmtUsd(toBuyback)}</div>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                    <span class="text-xs text-[#8F847B]">See what one active coin streams off-book each day.</span>
-                    <a href="#/launcher" class="btn-primary px-4 py-2 text-xs">Launch Coin</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 04 · PAID IN PRIVATE (Helius Privacy Centerpiece) -->
-        <section class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- PRIVACY -->
+        <section id="privacySection" class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 order-2 lg:order-1">
             <div class="crt-shell p-2">
               <div id="privacyTerminal" class="crt-glass crt-scanlines p-5 space-y-4">
                 <div class="flex items-center justify-between text-xs mono border-b border-white/10 pb-3">
                   <span class="text-[#F6F0EA]">HELIUS RING ROUND #1,482</span>
                   <span id="pvStatus" class="${state.privacyView === 'public' ? 'text-[#FF7A55]' : 'text-[#4ADE80]'}">
-                    ${state.privacyView === 'public' ? '● PUBLIC EXPLORER (SEALED)' : '● YOUR WALLET VIEW (DECRYPTED)'}
+                    ${state.privacyView === 'public' ? '● PUBLIC VIEW · HIDDEN' : '● YOUR VIEW · UNLOCKED'}
                   </span>
                 </div>
 
@@ -841,13 +946,13 @@
                       <span class="text-[#C4B9B0]">${w}</span>
                       <span class="pv-asset" data-sym="${sym}">
                         ${state.privacyView === 'public'
-                          ? `<span class="inline-block px-2 py-0.5 bg-[#E84125]/25 text-[#E84125] tracking-widest">██████</span>`
+                          ? `<span class="redact">██████</span>`
                           : `<span class="inline-flex items-center gap-1.5 text-[#F6F0EA]">${tokenImg(sym,'sm')} ${sym}</span>`
                         }
                       </span>
                       <span class="text-right pv-amt" data-amt="${amt}">
                         ${state.privacyView === 'public'
-                          ? `<span class="inline-block px-2 py-0.5 bg-[#E84125]/20 text-[#FF7A55]/70">████████</span>`
+                          ? `<span class="redact">████████</span>`
                           : `<span class="text-[#4ADE80]">${amt}</span>`
                         }
                       </span>
@@ -857,34 +962,36 @@
 
                 <div class="text-[11px] mono text-[#8F847B] pt-1">
                   ${state.privacyView === 'public'
-                    ? 'Solscan and wallet trackers see a Helius Ring transfer—never which stock or how much.'
-                    : 'Only your signed-in wallet unlocks the viewing key to see what you earned.'}
+                    ? 'Solscan and wallet trackers see that a payout happened, never which stock or how much. Example data.'
+                    : 'Only your connected wallet can see what it was paid. Example data.'}
                 </div>
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-5 order-1 lg:order-2 space-y-5">
-            <div class="text-xs mono text-[#E84125] uppercase tracking-wider">04 · Why Helius Privacy Matters</div>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Open markets. Private payouts.</h2>
-            <p class="text-sm text-[#C4B9B0] leading-relaxed">
-              Think of a <strong class="text-[#F6F0EA] font-semibold">Helius Privacy Ring</strong> like a sealed armored envelope on Solana: the chain confirms a delivery happened, but the stock ticker and dollar amount inside stay cryptographically hidden from bots and wallet trackers—opening only for your signed-in wallet.
-            </p>
-            <div class="flex flex-wrap gap-2.5 pt-1">
-              <button data-pv="public" class="pv-btn px-4 py-2.5 text-xs ${state.privacyView === 'public' ? 'btn-primary' : 'btn-secondary'}">Public Explorer View</button>
-              <button data-pv="private" class="pv-btn px-4 py-2.5 text-xs ${state.privacyView === 'private' ? 'btn-primary' : 'btn-secondary'}">[ Your Private View ]</button>
+            <div class="mono text-[11px] tracking-[0.14em] text-[#E84125]">[ WHY PRIVACY MATTERS ]</div>
+            <h2 class="text-3xl sm:text-[40px] font-extrabold tracking-[-0.02em] leading-[1.08]">Open markets.<br><span class="text-[#E84125]">Private payouts.</span></h2>
+            <p class="text-[15px] text-[#C4B9B0] leading-relaxed">Wallet trackers can see that you hold a coin. They can’t see what you got paid.</p>
+            <p class="text-[15px] text-[#C4B9B0] leading-relaxed">A <strong class="text-[#F6F0EA] font-semibold">Helius Privacy Ring</strong> works like a sealed envelope: the chain confirms a payout happened, but the stock and the amount inside stay hidden. Only your wallet can open it.</p>
+            <div class="pt-1">
+              <div class="mono text-[10.5px] text-[#8F847B] mb-2 tracking-[0.1em]">SWITCH VIEW</div>
+              <div class="seg">
+                <button data-pv="public" class="pv-btn ${state.privacyView === 'public' ? 'on' : ''}">What trackers see</button>
+                <button data-pv="private" class="pv-btn ${state.privacyView === 'private' ? 'on' : ''}">What you see</button>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- 05 · REWARD CATALOG -->
+        <!-- REWARD CATALOG -->
         <section class="reveal border-y border-[#241B17] bg-[#0F0B09]">
-          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-6">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 space-y-7">
             <div class="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <div class="text-xs mono text-[#E84125] uppercase tracking-wider mb-1">05 · Reward Catalog</div>
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Pick what your holders quietly accumulate.</h2>
-                <p class="text-sm text-[#9E9289] mt-1">Blue-chip stocks, pre-IPO giants, or Solana tokens—stack up to 10 to rotate each round. Click any asset to start a launch.</p>
+                <div class="mono text-[11px] tracking-[0.14em] text-[#E84125] mb-3">[ WHAT HOLDERS CAN BE PAID IN ]</div>
+                <h2 class="text-3xl sm:text-[40px] font-extrabold tracking-[-0.02em] leading-[1.08]">Pick what your holders quietly accumulate.</h2>
+                <p class="text-[15px] text-[#9E9289] mt-3">Big-name stocks, pre-IPO companies or Solana tokens. A coin can pay in up to 10, taking turns each round. Tap one to start a launch with it.</p>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${[['all','All'],['stocks','Stocks'],['preipo','Pre-IPO'],['crypto','Crypto']].map(([k,l]) => `
@@ -894,7 +1001,7 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              ${filteredCat.map(t => `
+              ${(state.catAll ? filteredCat : filteredCat.slice(0, 6)).map(t => `
                 <a href="#/launcher?reward=${encodeURIComponent(t.symbol)}" class="card-tick group p-3.5 bg-[#140F0D] border border-[#2B201B] hover:border-[#4A352C] transition flex flex-col justify-between gap-3">
                   <div class="flex items-center justify-between">
                     ${tokenImg(t.symbol, 'md')}
@@ -911,35 +1018,77 @@
                 </a>
               `).join('')}
             </div>
+            ${filteredCat.length > 6 ? `<div class="flex justify-center pt-1"><button id="catMoreBtn" class="btn-subtle px-5 py-2.5">${state.catAll ? 'Show fewer' : `See all ${filteredCat.length} assets`}</button></div>` : ''}
           </div>
         </section>
 
-        <!-- 06 · HOUSE RULES -->
-        <section class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <!-- RULES -->
+        <section class="reveal max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-10">
           <div class="crt-shell p-2">
             <div class="crt-glass p-6 sm:p-8 space-y-6">
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
-                  <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Plain-English House Rules</h2>
-                  <p class="text-xs text-[#9E9289] mt-1">No hidden fine print—exactly how payouts and Helius Privacy Rings work.</p>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em]">The rules</h2>
+                  <p class="text-xs text-[#9E9289] mt-1">Exactly how payouts work, in plain English.</p>
                 </div>
                 <a href="#/docs" class="text-xs mono text-[#FF7A55] hover:underline">READ FULL DOCS →</a>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm mono">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-[15px]">
                 ${[
                   ['01', 'Hold at least $20 of a coin to enter its automatic stock-reward split.'],
-                  ['02', 'Once your share hits $2.00, it streams automatically via a Helius Privacy Ring—zero claims.'],
-                  ['03', 'Exit your entire position before $2.00 and the unsent balance goes back to loyal holders.'],
-                  ['04', 'Bonding curve, LP pool, creator vault, and launch wallet are excluded from rewards.'],
-                  ['05', 'Helius Privacy Rings encrypt the stock and amount on-chain; wallet addresses remain public.'],
-                  ['06', 'hOTC operates the reward engine and receipt vault keys—full custody transparency in Docs.'],
+                  ['02', 'Once your share reaches $2.00, it’s sent to you automatically through a Helius Privacy Ring. Nothing to claim.'],
+                  ['03', 'Sell your whole position before you reach $2.00 and the unsent balance goes back to the holders who stayed.'],
+                  ['04', 'The bonding curve, liquidity pool, creator vault and launch wallet don’t earn rewards.'],
+                  ['05', 'Helius Privacy Rings hide the stock and the amount of each payout. Wallet addresses stay public.'],
+                  ['06', 'hOTC runs the reward engine and holds the stock vault keys. The Docs explain custody in full.'],
                 ].map(([n, txt]) => `
                   <div class="flex items-start gap-3">
-                    <span class="text-[#E84125] font-bold shrink-0">${n}</span>
+                    <span class="mono text-[13px] text-[#E84125] font-bold shrink-0 pt-0.5">${n}</span>
                     <span class="text-[#D4CBC4] leading-relaxed">${txt}</span>
                   </div>
                 `).join('')}
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="reveal max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-4">
+              <div class="mono text-[11px] tracking-[0.14em] text-[#E84125] mb-3">[ FAQ ]</div>
+              <h2 class="text-3xl sm:text-[40px] font-extrabold tracking-[-0.02em] leading-[1.08]">Questions, answered.</h2>
+              <a href="#/docs" class="inline-block mt-5 mono text-xs text-[#FF7A55] hover:underline">READ THE FULL DOCS →</a>
+            </div>
+            <div class="lg:col-span-8 border-t border-[#2B201B]">
+              <details class="faq-item border-b border-[#2B201B]" open>
+                <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer text-[17px] font-semibold text-[#F6F0EA]">Is hOTC live yet?<span class="faq-plus mono text-[#E84125]">+</span></summary>
+                <p class="pb-5 -mt-1 text-[15px] text-[#C4B9B0] leading-relaxed max-w-2xl">Not yet. The coins, prices and payouts on this site are examples until launch.</p>
+              </details>
+              <details class="faq-item border-b border-[#2B201B]">
+                <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer text-[17px] font-semibold text-[#F6F0EA]">What’s a tokenized stock?<span class="faq-plus mono text-[#E84125]">+</span></summary>
+                <p class="pb-5 -mt-1 text-[15px] text-[#C4B9B0] leading-relaxed max-w-2xl">A token that tracks a real share, like NVIDIA or Tesla. You hold it in your Solana wallet like any other token.</p>
+              </details>
+              <details class="faq-item border-b border-[#2B201B]">
+                <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer text-[17px] font-semibold text-[#F6F0EA]">Do I need to claim anything?<span class="faq-plus mono text-[#E84125]">+</span></summary>
+                <p class="pb-5 -mt-1 text-[15px] text-[#C4B9B0] leading-relaxed max-w-2xl">No. Once your share reaches $2, it’s sent to your wallet automatically.</p>
+              </details>
+              <details class="faq-item border-b border-[#2B201B]">
+                <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer text-[17px] font-semibold text-[#F6F0EA]">How much do I need to hold?<span class="faq-plus mono text-[#E84125]">+</span></summary>
+                <p class="pb-5 -mt-1 text-[15px] text-[#C4B9B0] leading-relaxed max-w-2xl">At least $20 worth of a coin to be included in its payouts. The more you hold, the bigger your share.</p>
+              </details>
+              <details class="faq-item border-b border-[#2B201B]">
+                <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer text-[17px] font-semibold text-[#F6F0EA]">Can I sell or redeem what I’m paid?<span class="faq-plus mono text-[#E84125]">+</span></summary>
+                <p class="pb-5 -mt-1 text-[15px] text-[#C4B9B0] leading-relaxed max-w-2xl">Yes. Payouts arrive as 1:1 receipts for stock held in the vault, and you can redeem them anytime on the Rewards page.</p>
+              </details>
+              <details class="faq-item border-b border-[#2B201B]">
+                <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer text-[17px] font-semibold text-[#F6F0EA]">What exactly is hidden?<span class="faq-plus mono text-[#E84125]">+</span></summary>
+                <p class="pb-5 -mt-1 text-[15px] text-[#C4B9B0] leading-relaxed max-w-2xl">Which stock you were paid and how much. Wallet addresses and the fact that a payout happened stay public.</p>
+              </details>
+              <details class="faq-item border-b border-[#2B201B]">
+                <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer text-[17px] font-semibold text-[#F6F0EA]">Who controls the funds?<span class="faq-plus mono text-[#E84125]">+</span></summary>
+                <p class="pb-5 -mt-1 text-[15px] text-[#C4B9B0] leading-relaxed max-w-2xl">hOTC runs the reward engine and holds the vault keys. The Docs lay out the custody setup in full.</p>
+              </details>
             </div>
           </div>
         </section>
@@ -965,11 +1114,13 @@
           <div class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#241B17]">
             <div class="max-w-xl">
               <div class="text-xs mono text-[#E84125] uppercase tracking-wider mb-1">Helius Privacy Directory</div>
-              <h1 class="text-3xl font-extrabold tracking-tight">Live Markets</h1>
-              <p class="text-sm text-[#9E9289] mt-1">Coins turning pump.fun creator fees into encrypted stock payouts sealed in the Ring. Filter by the stock you want to earn.</p>
+              <h1 class="text-3xl font-extrabold tracking-tight">Explore coins</h1>
+              <p class="text-sm text-[#9E9289] mt-1">Coins that pay their holders in stocks. Filter by the stock you want to earn.</p>
             </div>
             <a href="#/launcher" class="btn-primary px-5 py-2.5 text-xs shrink-0">Launch Coin</a>
           </div>
+
+          <div class="flex items-center gap-3 px-4 py-3 border border-[#E84125]/40 bg-[#E84125]/[0.06] text-[13px] text-[#C4B9B0]"><span class="mono text-[10.5px] font-bold text-[#FF7A55] tracking-[0.1em] shrink-0">PREVIEW</span>hOTC hasn’t launched yet. Every coin and number on this page is an example of how it will look.</div>
 
           <!-- Protocol Telemetry Ribbon -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mono">
@@ -1225,7 +1376,7 @@
             <div class="max-w-xl">
               <div class="text-xs mono text-[#E84125] uppercase tracking-wider mb-1">Helius Privacy Ring Vault</div>
               <h1 class="text-3xl font-extrabold tracking-tight">Your Private Rewards</h1>
-              <p class="text-sm text-[#9E9289] mt-1">No public leaderboards. No wallet stalkers. Sign in to decrypt the tokenized stocks streaming to you off-book.</p>
+              <p class="text-sm text-[#9E9289] mt-1">No public leaderboards, no wallet stalkers. Sign in to see the stocks you’ve been paid. Only you can.</p>
             </div>
             <div class="flex flex-wrap gap-2 text-xs mono shrink-0">
               <span class="px-2.5 py-1 bg-[#140F0D] border border-[#2B201B] text-[#C4B9B0]">MIN HOLD: $20</span>
@@ -1607,7 +1758,7 @@
                           <tr><td class="p-3 font-bold text-[#F6F0EA]">Holders</td><td class="p-3 text-[#E84125] font-bold">67.5%</td><td class="p-3 text-[#C4B9B0]">Buys reward stock &amp; streams privately via Ring</td></tr>
                           <tr><td class="p-3 font-bold text-[#F6F0EA]">Desk Pot</td><td class="p-3 text-[#F6F0EA] font-bold">10.0%</td><td class="p-3 text-[#C4B9B0]">Credits every live Desk NFT vault equally</td></tr>
                           <tr><td class="p-3 font-bold text-[#F6F0EA]">Buyback</td><td class="p-3 text-[#FF7A55] font-bold">10.0%</td><td class="p-3 text-[#C4B9B0]">Market-buys $hOTC and burns permanently</td></tr>
-                          <tr><td class="p-3 font-bold text-[#F6F0EA]">Ring Prover</td><td class="p-3 text-[#C4B9B0] font-bold">12.5%</td><td class="p-3 text-[#C4B9B0]">Helius RPC, servers, and Privacy Ring prover</td></tr>
+                          <tr><td class="p-3 font-bold text-[#F6F0EA]">Privacy &amp; operations</td><td class="p-3 text-[#C4B9B0] font-bold">12.5%</td><td class="p-3 text-[#C4B9B0]">Helius RPC, servers, and Privacy Ring proving</td></tr>
                         </tbody>
                       </table>
                     </div>
@@ -1961,7 +2112,7 @@
           if (step >= total) {
             clearInterval(iv);
             el.innerHTML = mode === 'public'
-              ? `<span class="inline-block px-2 py-0.5 bg-[#E84125]/20 text-[#FF7A55]/70">████████</span>`
+              ? `<span class="redact">████████</span>`
               : `<span class="text-[#4ADE80]">${target}</span>`;
           } else {
             let s = '';
@@ -2087,16 +2238,48 @@
 
     function bindViewEvents() {
       // Home calculator + circuit pulse velocity
-      $('#calcSlider')?.addEventListener('input', e => {
-        state.calcVol = +e.target.value;
+      function updateCalc() {
         const fee = state.calcVol * 0.01;
-        $('#calcVolLabel').textContent = fmtUsd(state.calcVol);
-        $('#calcHolders').textContent = fmtUsd(fee * 0.675);
-        $('#calcDesks').textContent = fmtUsd(fee * 0.10);
-        $('#calcBurn').textContent = fmtUsd(fee * 0.10);
+        $('#calcVolLabel') && ($('#calcVolLabel').textContent = fmtUsd(state.calcVol));
+        if ($('#calcHolders')) {
+          $('#calcHolders').textContent = fmtUsd(fee * 0.675);
+          $('#calcDesks').textContent = fmtUsd(fee * 0.10);
+          $('#calcBurn').textContent = fmtUsd(fee * 0.10);
+        }
+        if ($('#calcMine')) {
+          const mine = fee * 0.675 * Math.min(1, state.calcPos / state.calcMcap);
+          const f = n => n < 10 ? '$' + n.toFixed(2) : fmtUsd(n);
+          $('#calcMine').textContent = f(mine);
+          $('#calcMineMo').textContent = f(mine * 30);
+        }
         const speed = Math.max(0.45, 1.9 - (state.calcVol / 2000000) * 1.35).toFixed(2) + 's';
         $('#circuitBox')?.style.setProperty('--flow-speed', speed);
-      });
+      }
+      $('#calcSlider')?.addEventListener('input', e => { state.calcVol = +e.target.value; updateCalc(); });
+      $('#calcPos')?.addEventListener('change', e => { state.calcPos = +e.target.value; updateCalc(); });
+      $('#calcMcap')?.addEventListener('change', e => { state.calcMcap = +e.target.value; updateCalc(); });
+      $$('.cmode-btn').forEach(b => b.addEventListener('click', () => {
+        state.calcMode = b.dataset.cmode;
+        const hold = state.calcMode === 'hold';
+        $$('.cmode-btn').forEach(x => x.classList.toggle('on', x === b));
+        ['#holdInputs', '#holdOut'].forEach(id => $(id)?.classList.toggle('hidden', !hold));
+        $('#launchOut')?.classList.toggle('hidden', hold);
+        $('#calcFoot').textContent = hold ? 'Hold at least $20 to qualify.' : 'Per day, for one coin at this volume.';
+      }));
+      updateCalc();
+      $$('[data-scroll]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.scroll)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
+      $('#catMoreBtn')?.addEventListener('click', () => { state.catAll = !state.catAll; render(); });
+      // Privacy table: show amounts, then seal them the first time it scrolls into view
+      const ps = $('#privacySection');
+      if (ps && !state.pvIntroDone && state.privacyView === 'public' && 'IntersectionObserver' in window) {
+        const io2 = new IntersectionObserver(en => {
+          if (!en[0].isIntersecting) return;
+          io2.disconnect(); state.pvIntroDone = true;
+          $$('.pv-amt', ps).forEach(el => { el.innerHTML = `<span class="text-[#4ADE80]">${el.dataset.amt}</span>`; });
+          setTimeout(() => triggerPrivacyScramble('public'), 900);
+        }, { threshold: 0.45 });
+        io2.observe(ps);
+      }
       $$('.pv-btn').forEach(b => b.addEventListener('click', () => {
         if (state.privacyView === b.dataset.pv) return;
         state.privacyView = b.dataset.pv;
@@ -2203,8 +2386,16 @@
     }));
     $('#disconnectBtn').addEventListener('click', () => { state.wallet = null; closeWallet(); toast('Wallet disconnected'); render(); });
 
-    $('#caCopyBtn').addEventListener('click', () => copyText(CA_HOTC, '$hOTC contract address copied', $('#caCopyGlyph')));
-    $('#caCopyBtnMobile').addEventListener('click', () => copyText(CA_HOTC, '$hOTC contract address copied'));
+    if (CA_LIVE) {
+      $('#caShort').textContent = CA_LIVE.slice(0, 4) + '…' + CA_LIVE.slice(-4);
+      $('#caShortMobile').textContent = '$hOTC CA: ' + CA_LIVE.slice(0, 6) + '…' + CA_LIVE.slice(-6);
+      $('#caCopyGlyph').classList.remove('hidden'); $('#caCopyMobileGlyph').classList.remove('hidden');
+      $('#caCopyBtn').addEventListener('click', () => copyText(CA_LIVE, '$hOTC contract address copied', $('#caCopyGlyph')));
+      $('#caCopyBtnMobile').addEventListener('click', () => copyText(CA_LIVE, '$hOTC contract address copied'));
+    } else {
+      $('#caCopyBtn').title = 'The $hOTC contract address drops at launch';
+      $('#caCopyBtn').style.cursor = 'default';
+    }
     $('#mobileMenuBtn').addEventListener('click', () => $('#mobileDrawer').classList.toggle('hidden'));
     $$('.mobile-nav-link').forEach(a => a.addEventListener('click', () => $('#mobileDrawer').classList.add('hidden')));
 
