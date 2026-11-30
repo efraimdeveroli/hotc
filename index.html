@@ -355,7 +355,7 @@
         <div>
           <div class="text-xs mono text-[#E84125] uppercase tracking-wider mb-1">Solana Wallet</div>
           <h3 class="text-lg font-bold">Connect to hOTC</h3>
-          <p class="text-xs text-[#9E9289] mt-1">Shares your public address only. Nothing is signed until you launch, mint, or decrypt your rewards.</p>
+          <p class="text-xs text-[#9E9289] mt-1">Shares your public address only. Nothing is signed and no funds move when you connect.</p>
         </div>
         <button id="closeWalletModal" class="w-8 h-8 flex items-center justify-center border border-[#2E221D] text-[#C4B9B0] hover:border-[#E84125] hover:text-[#F6F0EA]">✕</button>
       </div>
@@ -367,7 +367,7 @@
             </span>
             <span><span class="block text-sm font-semibold text-[#F6F0EA]">Phantom</span><span class="block text-xs text-[#8F847B]">Browser extension &amp; mobile</span></span>
           </span>
-          <span class="text-xs mono text-[#FF7A55]">CONNECT →</span>
+          <span class="w-status text-xs mono text-[#FF7A55]">CONNECT →</span>
         </button>
         <button data-wallet="Solflare" class="wallet-pick w-full flex items-center justify-between px-4 py-3 bg-[#181210] border border-[#2E221D] hover:border-[#E84125] transition text-left">
           <span class="flex items-center gap-3">
@@ -376,7 +376,7 @@
             </span>
             <span><span class="block text-sm font-semibold text-[#F6F0EA]">Solflare</span><span class="block text-xs text-[#8F847B]">Solana native wallet</span></span>
           </span>
-          <span class="text-xs mono text-[#FF7A55]">CONNECT →</span>
+          <span class="w-status text-xs mono text-[#FF7A55]">CONNECT →</span>
         </button>
         <button data-wallet="Backpack" class="wallet-pick w-full flex items-center justify-between px-4 py-3 bg-[#181210] border border-[#2E221D] hover:border-[#E84125] transition text-left">
           <span class="flex items-center gap-3">
@@ -385,15 +385,18 @@
             </span>
             <span><span class="block text-sm font-semibold text-[#F6F0EA]">Backpack</span><span class="block text-xs text-[#8F847B]">xNFT &amp; Solana wallet</span></span>
           </span>
-          <span class="text-xs mono text-[#FF7A55]">CONNECT →</span>
+          <span class="w-status text-xs mono text-[#FF7A55]">CONNECT →</span>
         </button>
       </div>
       <div id="connectedBox" class="hidden space-y-3 pt-2 border-t border-[#2E221D]">
         <div class="flex items-center justify-between text-xs mono bg-[#181210] border border-[#2E221D] p-3">
           <span class="text-[#8F847B]">ACTIVE WALLET</span>
-          <span class="text-[#4ADE80]">7Hq2…kP9x (14.82 SOL)</span>
+          <span id="activeWalletText" class="text-[#4ADE80]">—</span>
         </div>
-        <button id="disconnectBtn" class="btn-secondary w-full py-2.5 text-xs">[ Disconnect Wallet ]</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="copyAddrBtn" class="btn-subtle w-full py-2.5">Copy address</button>
+          <button id="disconnectBtn" class="btn-secondary w-full py-2.5 text-xs">[ Disconnect ]</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1416,6 +1419,7 @@
               </div>
             </div>
           ` : `
+            <div class="flex items-center gap-3 px-4 py-3 border border-[#E84125]/40 bg-[#E84125]/[0.06] text-[13px] text-[#C4B9B0]"><span class="mono text-[10.5px] font-bold text-[#FF7A55] tracking-[0.1em] shrink-0">PREVIEW</span>Your wallet is connected. The balances below are examples; real payouts start after hOTC launches.</div>
             <div class="space-y-8">
               <div class="space-y-3">
                 <h2 class="text-xs mono uppercase tracking-wider text-[#FF7A55]">01 · On its way to you ($2.00 auto-send threshold)</h2>
@@ -1563,6 +1567,7 @@
                 <button id="desksConnectBtn" class="btn-secondary px-4 py-2 text-xs">[ Connect Wallet ]</button>
               </div>
             ` : `
+              <div class="flex items-center gap-3 px-4 py-3 border border-[#E84125]/40 bg-[#E84125]/[0.06] text-[13px] text-[#C4B9B0]"><span class="mono text-[10.5px] font-bold text-[#FF7A55] tracking-[0.1em] shrink-0">PREVIEW</span>Your wallet is connected. The Desk below is an example; Desks can be minted after launch.</div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 ${state.myDesks.map(d => `
                   <div class="bg-[#130E0C] border border-[#2B201B] p-5 space-y-4">
@@ -1688,7 +1693,7 @@
               <div class="bg-[#130E0C] border border-[#2B201B] p-4 space-y-3">
                 <div class="text-xs mono text-[#8F847B] uppercase">Your Rewards Here</div>
                 ${state.wallet
-                  ? `<div class="text-xs mono text-[#4ADE80]">● Decrypted: $12.40 sealed in Ring</div><a href="#/rewards" class="btn-secondary block text-center py-2 text-xs">[ Open Vault → ]</a>`
+                  ? `<div class="text-xs mono text-[#4ADE80]">● Wallet connected. Payouts start after launch.</div><a href="#/rewards" class="btn-secondary block text-center py-2 text-xs">[ Open Vault → ]</a>`
                   : `<p class="text-xs text-[#9E9289]">Sealed for every holder. Connect to decrypt your balance for this coin.</p><button id="coinConnectBtn" class="btn-secondary w-full py-2 text-xs">[ Decrypt My Vault ]</button>`
                 }
               </div>
@@ -2212,8 +2217,10 @@
         a.className = `nav-link px-3 py-2 text-sm font-medium transition ${on ? 'text-[#F6F0EA] border-b-2 border-[#E84125]' : 'text-[#C4B9B0] hover:text-[#F6F0EA]'}`;
       });
       $('#walletDot').classList.toggle('hidden', !state.wallet);
-      $('#walletLabel').textContent = state.wallet ? '7Hq2…kP9x' : 'Connect';
+      $('#walletLabel').textContent = state.wallet ? shortAddr(state.walletAddr) : 'Connect';
       $('#connectedBox').classList.toggle('hidden', !state.wallet);
+      $('#walletOptions').classList.toggle('hidden', !!state.wallet);
+      if (state.wallet && $('#activeWalletText').textContent === '—') $('#activeWalletText').textContent = shortAddr(state.walletAddr);
 
       const app = $('#app');
       if (state.route === 'home') { app.innerHTML = renderHome(); mountHeroCanvas(); mountReveals(); }
@@ -2328,25 +2335,20 @@
           err.classList.remove('hidden'); return;
         }
         err.classList.add('hidden');
-        toast(`Simulated launch: $${state.form.symbol} paying ${state.form.rewards.join(', ')}!`);
+        toast(`Launching opens when hOTC goes live. Nothing was sent from your wallet.`);
       });
 
       // Rewards
       $('#rewardsConnectBtn')?.addEventListener('click', openWallet);
       $$('.claim-btn').forEach(b => b.addEventListener('click', () => {
-        state.rewardsRedeemed[b.dataset.claim] = true;
-        toast(`${b.dataset.kind} submitted via Privacy Ring!`);
-        render();
+        toast('These balances are examples. Redeeming opens after launch.');
       }));
 
       // Desks
       $('#desksConnectBtn')?.addEventListener('click', openWallet);
       $('#mintDeskBtn')?.addEventListener('click', () => {
         if (!state.wallet) return openWallet();
-        const nextNum = '#0' + (42 + state.myDesks.length);
-        state.myDesks.push({ serial: nextNum, vault: [{ symbol: 'NVDAx', amt: '0.000', usd: 0, receipt: true }] });
-        toast(`Minted Desk ${nextNum} (simulated)!`);
-        render();
+        toast('Desk minting opens when hOTC goes live. Nothing was charged.');
       });
       $$('.collect-desk-btn').forEach(b => b.addEventListener('click', () => toast(`Collected Desk ${b.dataset.collect} vault privately to Rewards.`)));
 
@@ -2375,16 +2377,99 @@
     }
 
     // ---------- GLOBAL CHROME ----------
-    function openWallet() { $('#walletModal').classList.remove('hidden'); }
+    function openWallet() { refreshWalletOptions(); $('#walletModal').classList.remove('hidden'); }
     function closeWallet() { $('#walletModal').classList.add('hidden'); }
 
     $('#walletBtn').addEventListener('click', openWallet);
     $('#closeWalletModal').addEventListener('click', closeWallet);
     $('#walletModal').addEventListener('click', e => { if (e.target === $('#walletModal')) closeWallet(); });
-    $$('.wallet-pick').forEach(b => b.addEventListener('click', () => {
-      state.wallet = b.dataset.wallet; closeWallet(); toast(`Connected ${b.dataset.wallet} (7Hq2…kP9x)`); render();
-    }));
-    $('#disconnectBtn').addEventListener('click', () => { state.wallet = null; closeWallet(); toast('Wallet disconnected'); render(); });
+    // ---------- REAL WALLET CONNECT (Phantom / Solflare / Backpack injected providers) ----------
+    const WALLETS = {
+      Phantom:  { get: () => (window.phantom && window.phantom.solana && window.phantom.solana.isPhantom) ? window.phantom.solana : null,
+                  install: 'https://phantom.com/download',
+                  deep: u => `https://phantom.app/ul/browse/${encodeURIComponent(u)}?ref=${encodeURIComponent(location.origin)}` },
+      Solflare: { get: () => (window.solflare && window.solflare.isSolflare) ? window.solflare : null,
+                  install: 'https://solflare.com/download',
+                  deep: u => `https://solflare.com/ul/v1/browse/${encodeURIComponent(u)}?ref=${encodeURIComponent(location.origin)}` },
+      Backpack: { get: () => window.backpack ? (window.backpack.solana || window.backpack) : null,
+                  install: 'https://backpack.app/download', deep: null },
+    };
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const RPC_URL = 'https://api.mainnet-beta.solana.com';
+    function shortAddr(a) { return a ? a.slice(0, 4) + '…' + a.slice(-4) : ''; }
+    function memo(k, v) { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+    function recall(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+    function refreshWalletOptions() {
+      $$('.wallet-pick').forEach(b => {
+        const w = WALLETS[b.dataset.wallet], st = $('.w-status', b);
+        if (w.get()) { st.textContent = 'CONNECT →'; st.className = 'w-status text-xs mono text-[#FF7A55]'; }
+        else if (isMobile && w.deep) { st.textContent = 'OPEN IN APP →'; st.className = 'w-status text-xs mono text-[#C4B9B0]'; }
+        else { st.textContent = 'INSTALL ↗'; st.className = 'w-status text-xs mono text-[#8F847B]'; }
+      });
+    }
+    async function loadBalance() {
+      const addr = state.walletAddr; if (!addr) return;
+      $('#activeWalletText').textContent = shortAddr(addr);
+      try {
+        const r = await fetch(RPC_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getBalance', params: [addr, { commitment: 'confirmed' }] }) });
+        const j = await r.json();
+        if (state.walletAddr === addr && j && j.result) $('#activeWalletText').textContent = `${shortAddr(addr)} (${(j.result.value / 1e9).toFixed(3)} SOL)`;
+      } catch (e) { /* balance is a nice-to-have; keep the address */ }
+    }
+    function onConnected(name, provider) {
+      state.wallet = name; state.walletProvider = provider;
+      state.walletAddr = provider.publicKey.toString();
+      memo('hotc_wallet', name);
+      try {
+        provider.removeAllListeners && provider.removeAllListeners('disconnect');
+        provider.on && provider.on('disconnect', () => onDisconnected(true));
+        provider.on && provider.on('accountChanged', pk => {
+          if (pk) { state.walletAddr = pk.toString(); render(); loadBalance(); }
+          else onDisconnected(true);
+        });
+      } catch (e) {}
+      render(); loadBalance();
+    }
+    function onDisconnected(quiet) {
+      state.wallet = null; state.walletProvider = null; state.walletAddr = null;
+      memo('hotc_wallet'); if (!quiet) toast('Wallet disconnected'); render();
+    }
+    async function connectWallet(name) {
+      const w = WALLETS[name], provider = w.get();
+      if (!provider) {
+        if (isMobile && w.deep) location.href = w.deep(location.href);
+        else window.open(w.install, '_blank', 'noopener');
+        return;
+      }
+      const st = $(`.wallet-pick[data-wallet="${name}"] .w-status`);
+      if (st) st.textContent = 'APPROVE IN WALLET…';
+      try {
+        await Promise.race([provider.connect(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 60000))]);
+        if (!provider.publicKey) throw new Error('No public key returned');
+        closeWallet();
+        onConnected(name, provider);
+        toast(`Connected ${name} · ${shortAddr(state.walletAddr)}`);
+      } catch (e) {
+        refreshWalletOptions();
+        const msg = (e && (e.code === 4001 || /reject|cancel|denied/i.test(e.message || ''))) ? 'Connection cancelled' : (e && e.message === 'timeout' ? 'Wallet did not respond. Try again.' : 'Could not connect: ' + ((e && e.message) || 'unknown error'));
+        toast(msg);
+      }
+    }
+    $$('.wallet-pick').forEach(b => b.addEventListener('click', () => connectWallet(b.dataset.wallet)));
+    $('#walletBtn').addEventListener('click', refreshWalletOptions);
+    $('#copyAddrBtn').addEventListener('click', () => state.walletAddr && copyText(state.walletAddr, 'Wallet address copied'));
+    $('#disconnectBtn').addEventListener('click', async () => {
+      try { await state.walletProvider?.disconnect(); } catch (e) {}
+      closeWallet(); onDisconnected(false);
+    });
+    // Reconnect silently if this site was approved before (no popup)
+    window.addEventListener('load', () => setTimeout(async () => {
+      const last = recall('hotc_wallet'); if (!last || !WALLETS[last]) return;
+      const p = WALLETS[last].get(); if (!p) return;
+      try { await p.connect({ onlyIfTrusted: true }); if (p.publicKey) onConnected(last, p); } catch (e) {}
+    }, 300));
 
     if (CA_LIVE) {
       $('#caShort').textContent = CA_LIVE.slice(0, 4) + '…' + CA_LIVE.slice(-4);
