@@ -235,12 +235,12 @@
     /* ---------- HOME REFRESH ---------- */
     .how-light {
       background:
-        radial-gradient(ellipse 50% 60% at 78% 50%, rgba(232, 65, 37, 0.10), transparent 70%),
-        radial-gradient(rgba(10, 7, 6, 0.06) 1px, transparent 1px) 0 0 / 22px 22px,
-        #ECE7E1;
-      color: #0A0706;
+        radial-gradient(ellipse 45% 60% at 78% 50%, rgba(232, 65, 37, 0.09), transparent 70%),
+        radial-gradient(rgba(246, 240, 234, 0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(180deg, #120D0B, #0E0A09);
+      border-top: 1px solid #241B17;
     }
-    .how-device { background: #DCD6D0; border: 1px solid #C9C2BB; box-shadow: 0 30px 60px -30px rgba(60, 30, 20, 0.45), inset 0 1px 0 #fff; }
+    .how-device { background: #17110F; border: 1px solid #2E221D; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.03); }
     .seg { display: inline-flex; border: 1px solid #352822; background: #0E0A09; padding: 3px; gap: 3px; }
     .seg button { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; padding: 8px 14px; color: #8F847B; transition: background-color .14s ease, color .14s ease; }
     .seg button:hover { color: #F6F0EA; }
@@ -670,34 +670,34 @@
           </div>
         </section>
 
-        <!-- HOW IT WORKS (light) -->
-        <section id="how" class="how-light relative border-b border-[#D9D4CF]">
+        <!-- HOW IT WORKS (subtle warm panel) -->
+        <section id="how" class="how-light relative border-b border-[#2B201B]">
           <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-6">
-              <div class="mono text-[11px] tracking-[0.14em] text-[#C2361C] mb-4">[ HOW IT WORKS ]</div>
-              <h2 class="text-3xl sm:text-[44px] font-extrabold tracking-[-0.02em] leading-[1.05] text-[#0A0706]">Hold the coin.<br><span class="text-[#D63A1F]">Get paid in stocks.</span></h2>
-              <p class="mt-5 text-[16px] leading-relaxed text-[#4A3F38] max-w-lg">No staking, no claiming, no extra steps. Holding an hOTC coin is enough.</p>
-              <ol class="mt-8 space-y-0 border-t border-[#D9D4CF]">
+              <div class="mono text-[11px] tracking-[0.14em] text-[#E84125] mb-4">[ HOW IT WORKS ]</div>
+              <h2 class="text-3xl sm:text-[44px] font-extrabold tracking-[-0.02em] leading-[1.05] text-[#F6F0EA]">Hold the coin.<br><span class="text-[#E84125]">Get paid in stocks.</span></h2>
+              <p class="mt-5 text-[16px] leading-relaxed text-[#C4B9B0] max-w-lg">No staking, no claiming, no extra steps. Holding an hOTC coin is enough.</p>
+              <ol class="mt-8 space-y-0 border-t border-[#2B201B]">
                 ${[
                   ['01', 'Someone trades the coin on pump.fun', 'Every buy and sell pays a small creator fee.'],
                   ['02', 'Fees buy tokenized stocks', 'NVIDIA, Tesla, OpenAI and more, picked by the coin’s creator.'],
                   ['03', 'Holders get 67.5% of the fees', 'Split by how much of the coin you hold. Hold at least $20 to qualify.'],
                   ['04', 'Paid to your wallet, privately', 'Sent automatically once your share reaches $2, through Helius Privacy Rings.'],
                 ].map(([n, t, d]) => `
-                  <li class="flex gap-5 py-4 border-b border-[#D9D4CF]">
-                    <span class="mono text-[12px] font-bold text-[#D63A1F] pt-1 w-6 shrink-0">${n}</span>
-                    <div><div class="font-bold text-[17px] text-[#0A0706]">${t}</div><div class="text-[14.5px] text-[#5C5048] mt-0.5">${d}</div></div>
+                  <li class="flex gap-5 py-4 border-b border-[#2B201B]">
+                    <span class="mono text-[12px] font-bold text-[#E84125] pt-1 w-6 shrink-0">${n}</span>
+                    <div><div class="font-bold text-[17px] text-[#F6F0EA]">${t}</div><div class="text-[14.5px] text-[#9E9289] mt-0.5">${d}</div></div>
                   </li>`).join('')}
               </ol>
-              <p class="mt-6 mono text-[11.5px] text-[#7A6D64] leading-relaxed">Why “OTC”? It stands for over the counter: deals done off the public tape. Your payouts work the same way.</p>
+              <p class="mt-6 mono text-[11.5px] text-[#8F847B] leading-relaxed">Why “OTC”? It stands for over the counter: deals done off the public tape. Your payouts work the same way.</p>
             </div>
             <div class="lg:col-span-6">
               <div class="how-device p-3 sm:p-4">
                 <div class="relative bg-[#0A0706] overflow-hidden">
                   <video class="w-full h-auto block aspect-square" src="assets/hotc-explainer.mp4" poster="assets/hotc-explainer-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
                 </div>
-                <div class="flex items-center justify-between mt-3 px-1 mono text-[10.5px] tracking-[0.1em] text-[#6B5F57]">
-                  <span><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#D63A1F] mr-2 align-middle"></span>EXPLAINER · 26s</span>
+                <div class="flex items-center justify-between mt-3 px-1 mono text-[10.5px] tracking-[0.1em] text-[#8F847B]">
+                  <span><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#E84125] mr-2 align-middle"></span>EXPLAINER · 26s</span>
                   <span>EXAMPLE NUMBERS</span>
                 </div>
               </div>
